@@ -623,27 +623,91 @@ h2 {
 }
 
 /* ==========================================================
-   Contact
+   About & Education
    ========================================================== */
-.contact-grid {
+.about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 52px;
-  align-items: start;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-copy h2 { margin-bottom: 14px; }
+
+.about-copy p {
+  font-size: 1rem;
+  color: var(--text-2);
+  margin-bottom: 14px;
+  max-width: 560px;
+}
+
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  transition: border-color 0.2s var(--ease);
+}
+.edu-card:hover { border-color: var(--border-hover); }
+
+.edu-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.edu-sub {
+  font-size: 13.5px;
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.edu-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.edu-lbl {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* ==========================================================
+   Contact Shell
+   ========================================================== */
+.contact-shell {
+  background:
+    radial-gradient(460px 260px at 0% 0%, var(--glow), transparent 65%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 44px;
+  align-items: center;
 }
 
 .contact-desc {
-  font-size: 15.5px;
+  font-size: 15px;
   color: var(--text-2);
-  margin: 12px 0 24px;
+  margin: 12px 0 22px;
   max-width: 420px;
 }
 
 .contact-email {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-  font-weight: 700;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 600;
   color: var(--text);
   margin-bottom: 18px;
   word-break: break-all;
@@ -654,10 +718,6 @@ h2 {
 .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .contact-form {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 26px;
   display: grid;
   gap: 12px;
 }
@@ -753,7 +813,8 @@ h2 {
    Responsive
    ========================================================== */
 @media (max-width: 900px) {
-  .hero-grid, .spotlight, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-grid, .spotlight, .about-grid, .contact-shell { grid-template-columns: 1fr; gap: 32px; }
+  .contact-shell { padding: 30px 24px; }
   .spotlight-facts { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 20px; grid-template-columns: repeat(3, 1fr); }
   .project-row { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; }
   .project-row:hover { padding-left: 0; background: transparent; }
