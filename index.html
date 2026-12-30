@@ -4,36 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pawan Darwai — Full-Stack &amp; AI/ML Developer</title>
-  <meta name="description" content="Portfolio of Pawan Darwai, B.Tech CSE (AI/ML) student at SISTec Bhopal. Building full-stack web apps, serverless data pipelines, and machine learning tools. Open to internships.">
+  <meta name="description" content="Portfolio of Pawan Darwai, 3rd-year B.Tech CSE (AI/ML) student at SISTec-R, Bhopal. Full-stack web apps, serverless pipelines, and ML prototypes.">
   <meta name="author" content="Pawan Darwai">
-  <meta name="theme-color" content="#0B0F17">
+  <meta name="theme-color" content="#070A12">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pawan Darwai — Full-Stack &amp; AI/ML Developer">
-  <meta property="og:description" content="B.Tech CSE (AI/ML) student at SISTec Bhopal building practical web apps, serverless pipelines, and ML prototypes. Open to internships.">
-  <meta property="og:url" content="https://pawandarwai.github.io/">
+  <meta property="og:description" content="3rd-year B.Tech CSE (AI/ML) student building clean web apps, data pipelines, and ML tools. Open to internships.">
+  <meta property="og:url" content="https://pawandarwai.github.io/Pawan_portfolio/">
   <meta property="og:image" content="https://pawandarwai.github.io/assets/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pawan Darwai — Full-Stack &amp; AI/ML Developer">
-  <meta name="twitter:description" content="Full-stack web apps, serverless pipelines, and AI/ML projects. Open to internships.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-  <!-- Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Labels & Tech) -->
+  <!-- Fonts: Sora (Display), Inter (Body), JetBrains Mono (Tags) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Structured Data for Search Engines -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pawan Darwai",
-    "url": "https://pawandarwai.github.io/",
+    "url": "https://pawandarwai.github.io/Pawan_portfolio/",
     "email": "mailto:pawandarwai59@gmail.com",
     "jobTitle": "Full-Stack & AI/ML Developer",
     "affiliation": {
@@ -47,14 +44,11 @@
   }
   </script>
 
-  <!-- Prevent theme flash before CSS renders -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('pd-theme');
-        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme = saved || (prefersLight ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', saved || 'dark');
       } catch (e) {}
     })();
   </script>
@@ -62,160 +56,139 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Top Navigation -->
-  <header class="site-header" id="top">
-    <div class="container nav-inner">
+  <!-- Ambient Background -->
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Glass Pill Navigation -->
+  <header class="nav-wrap" id="top">
+    <nav class="nav-pill" aria-label="Primary navigation">
       <a href="#top" class="brand" aria-label="Pawan Darwai home">
         <span class="brand-mark" aria-hidden="true">PD</span>
-        <span class="brand-name">Pawan Darwai</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
+      <div class="nav-links">
         <a href="#projects">Projects</a>
         <a href="#hackathons">Hackathons</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-      </nav>
+      </div>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
 
-        <a class="btn btn-sm btn-primary nav-resume" href="assets/Pawan_Darwai_Resume.pdf" download>
-          <span>Resume</span>
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-        </a>
+        <a class="btn btn-sm btn-primary nav-resume" href="assets/Pawan_Darwai_Resume.pdf" download>Resume</a>
 
         <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- Mobile Navigation Panel -->
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <div class="container mobile-menu-inner">
-        <a href="#projects">Projects</a>
-        <a href="#hackathons">Hackathons</a>
-        <a href="#skills">Skills</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-primary mobile-resume" href="assets/Pawan_Darwai_Resume.pdf" download>Download Resume (PDF)</a>
-      </div>
+      <a href="#projects">Projects</a>
+      <a href="#hackathons">Hackathons</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="assets/Pawan_Darwai_Resume.pdf" download>Download Resume</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container hero-inner">
+      <div class="container">
         <div class="hero-content">
           <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
+            <span class="pulse-dot" aria-hidden="true"></span>
             <span>Open to Full-Stack &amp; AI/ML Internships</span>
           </div>
 
           <h1 class="hero-title">
-            Building practical<br>
-            <span class="text-accent">web products &amp; ML tools</span><br>
-            that actually ship.
+            Hi, I'm <span class="grad-text">Pawan Darwai</span>
           </h1>
 
+          <p class="hero-role">
+            I build <strong id="rotating-role">full-stack web apps</strong>
+          </p>
+
           <p class="hero-lead">
-            I'm <strong>Pawan Darwai</strong> — a 3rd-year CSE (AI/ML) student at SISTec-R, Bhopal.
-            I build clean web apps, simple data pipelines, and practical ML prototypes.
+            3rd-year B.Tech CSE (AI/ML) student at SISTec-R, Bhopal. Turning everyday ideas into fast web apps, serverless pipelines, and practical ML prototypes.
           </p>
 
           <div class="hero-cta">
             <a class="btn btn-primary" href="#projects">
-              <span>View Projects</span>
+              <span>View Work</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a class="btn btn-secondary" href="assets/Pawan_Darwai_Resume.pdf" download>
-              <span>Download Resume</span>
-            </a>
-            <button class="btn btn-ghost copy-email-btn" type="button" data-email="pawandarwai59@gmail.com">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Copy Email</span>
-            </button>
+            <a class="btn btn-glass" href="assets/Pawan_Darwai_Resume.pdf" download>Resume (PDF)</a>
+            <button class="btn btn-glass copy-email-btn" type="button" data-email="pawandarwai59@gmail.com">Copy Email</button>
           </div>
 
-          <div class="hero-social">
-            <a href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
-              </svg>
-              <span>github.com/pawandarwai</span>
+          <div class="hero-links">
+            <a href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+              <span>GitHub</span>
             </a>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <a href="https://www.linkedin.com/in/pawan-darwai-02821238a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
-              </svg>
+            <a href="https://www.linkedin.com/in/pawan-darwai-02821238a" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
               <span>LinkedIn</span>
             </a>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span class="location-label">Bhopal, IN</span>
+            <span class="hero-loc">Bhopal, India</span>
           </div>
         </div>
 
-        <!-- Compact Impact Strip -->
-        <div class="metrics-strip" aria-label="Key highlights">
-          <div class="metric-item">
-            <span class="metric-value">21</span>
-            <span class="metric-label">teams tracked live</span>
+        <!-- Sleek Stat Cards -->
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <span class="stat-num">21</span>
+            <span class="stat-lbl">Teams tracked live</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-value">3+</span>
-            <span class="metric-label">projects built</span>
+          <div class="stat-card">
+            <span class="stat-num">3+</span>
+            <span class="stat-lbl">Projects shipped</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-value">2</span>
-            <span class="metric-label">hackathons done</span>
+          <div class="stat-card">
+            <span class="stat-num">2</span>
+            <span class="stat-lbl">Hackathons built</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-value">7.6</span>
-            <span class="metric-label">current CGPA</span>
+          <div class="stat-card">
+            <span class="stat-num">7.6</span>
+            <span class="stat-lbl">Current CGPA</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Selected Work / Projects -->
+    <!-- Projects -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">01 · Selected Work</p>
+            <span class="eyebrow">Selected Work</span>
             <h2 class="section-title">Projects</h2>
-            <p class="section-sub">A few things I've built. Click any card for the full story.</p>
+            <p class="section-sub">Clean builds I've shipped and worked on. Click any card for the story behind it.</p>
           </div>
 
           <div class="filter-tabs" role="tablist" aria-label="Filter projects">
@@ -227,127 +200,113 @@
         </div>
 
         <div class="projects-grid" id="projects-grid" aria-live="polite">
-          <!-- Populated dynamically from js/projects-data.js -->
+          <!-- Rendered from js/projects-data.js -->
         </div>
       </div>
     </section>
 
-    <!-- Hackathons & Engineering Highlights -->
-    <section class="section section-alt" id="hackathons">
+    <!-- Hackathons -->
+    <section class="section" id="hackathons">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">02 · Competitions</p>
+            <span class="eyebrow">Competitions</span>
             <h2 class="section-title">Hackathons</h2>
-            <p class="section-sub">Fast builds and teamwork under a deadline.</p>
+            <p class="section-sub">Shipping working prototypes with a team, under real deadlines.</p>
           </div>
         </div>
 
-        <div class="timeline reveal">
-          <article class="timeline-item">
-            <div class="timeline-meta">
-              <span class="mono-tag">Jan – Feb 2026</span>
-              <span class="timeline-role">ML &amp; Frontend</span>
+        <div class="two-col reveal">
+          <article class="glass-card hack-card accent-emerald">
+            <div class="hack-top">
+              <span class="mono-date">Jan – Feb 2026</span>
+              <span class="badge-pill emerald">Agri-Tech AI</span>
             </div>
-            <div class="timeline-body">
-              <h3>Technocrats Innovation Challenge 2K26</h3>
-              <p class="timeline-project">BhoomiTech — Smart Agriculture</p>
-              <p>Built a CNN model that detects crop diseases from leaf images, with a simple farmer-friendly web interface pitched live to judges.</p>
-              <div class="chip-row">
-                <span>Python</span>
-                <span>CNN</span>
-                <span>JavaScript</span>
-              </div>
-              <button class="text-link open-case-btn" type="button" data-project-id="bhoomitech">
-                See details →
-              </button>
+            <h3>Technocrats Innovation Challenge 2K26</h3>
+            <p class="hack-sub">BhoomiTech · Smart Agriculture</p>
+            <p class="card-desc">Built a CNN model that detects crop diseases from leaf images, paired with a clean farmer-facing web interface pitched live to judges.</p>
+            <div class="chip-row">
+              <span>Python</span>
+              <span>CNN</span>
+              <span>JavaScript</span>
             </div>
+            <button class="card-cta open-case-btn" type="button" data-project-id="bhoomitech">View details →</button>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-meta">
-              <span class="mono-tag">2025</span>
-              <span class="timeline-role">Backend &amp; Schema</span>
+          <article class="glass-card hack-card accent-violet">
+            <div class="hack-top">
+              <span class="mono-date">2025</span>
+              <span class="badge-pill violet">SIH 2025</span>
             </div>
-            <div class="timeline-body">
-              <h3>Smart India Hackathon 2025</h3>
-              <p class="timeline-project">Alumni Connect · SISTec-R, Bhopal</p>
-              <p>Designed the MongoDB schema and Python backend for a student-alumni mentorship platform with matching logic.</p>
-              <div class="chip-row">
-                <span>Python</span>
-                <span>MongoDB</span>
-              </div>
-              <button class="text-link open-case-btn" type="button" data-project-id="alumni-connect">
-                See details →
-              </button>
+            <h3>Smart India Hackathon 2025</h3>
+            <p class="hack-sub">Alumni Connect · SISTec-R, Bhopal</p>
+            <p class="card-desc">Designed the MongoDB schema and Python backend for a student-alumni mentorship platform with matching logic.</p>
+            <div class="chip-row">
+              <span>Python</span>
+              <span>MongoDB</span>
+              <span>REST API</span>
             </div>
+            <button class="card-cta open-case-btn" type="button" data-project-id="alumni-connect">View details →</button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Technical Skills -->
+    <!-- Skills -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">03 · Capabilities</p>
+            <span class="eyebrow">Toolbox</span>
             <h2 class="section-title">Skills</h2>
-            <p class="section-sub">The stack I work with most often.</p>
+            <p class="section-sub">Technologies I use to build and ship.</p>
           </div>
         </div>
 
         <div class="skills-grid reveal">
-          <div class="skill-card">
-            <span class="skill-index">01</span>
+          <div class="glass-card skill-card">
             <h3>Languages</h3>
             <div class="chip-row">
               <span>Python</span>
-              <span>JavaScript (ES6+)</span>
+              <span>JavaScript</span>
               <span>HTML5</span>
               <span>CSS3</span>
             </div>
           </div>
 
-          <div class="skill-card">
-            <span class="skill-index">02</span>
+          <div class="glass-card skill-card">
             <h3>Web &amp; Backend</h3>
             <div class="chip-row">
               <span>Flask</span>
               <span>REST APIs</span>
-              <span>Google Apps Script</span>
-              <span>GitHub REST API</span>
-              <span>Role-Based Access Control</span>
+              <span>Apps Script</span>
+              <span>GitHub REST</span>
+              <span>RBAC</span>
             </div>
           </div>
 
-          <div class="skill-card">
-            <span class="skill-index">03</span>
-            <h3>AI / ML &amp; Data</h3>
+          <div class="glass-card skill-card">
+            <h3>ML &amp; Data</h3>
             <div class="chip-row">
               <span>Scikit-learn</span>
               <span>CNN</span>
               <span>NumPy</span>
               <span>Pandas</span>
-              <span>Matplotlib</span>
-              <span>Seaborn</span>
-              <span>Linear &amp; Logistic Regression</span>
+              <span>Regression</span>
               <span>EDA</span>
-              <span>Probability &amp; Statistics</span>
+              <span>Stats</span>
             </div>
           </div>
 
-          <div class="skill-card">
-            <span class="skill-index">04</span>
+          <div class="glass-card skill-card">
             <h3>Databases &amp; Tools</h3>
             <div class="chip-row">
               <span>MongoDB</span>
-              <span>MongoDB Atlas</span>
+              <span>Atlas</span>
               <span>Git</span>
               <span>GitHub Pages</span>
               <span>VS Code</span>
-              <span>Jupyter</span>
-              <span>Google Colab</span>
+              <span>Colab</span>
             </div>
           </div>
         </div>
@@ -355,127 +314,84 @@
     </section>
 
     <!-- About & Education -->
-    <section class="section section-alt" id="about">
+    <section class="section" id="about">
       <div class="container">
         <div class="about-grid reveal">
-          <div class="about-bio">
-            <p class="eyebrow">04 · About</p>
-            <h2 class="section-title">Simple, useful software over hype.</h2>
-            <p>I like building tools that solve everyday problems around campus — tracking project teams without messy spreadsheets, keeping event registrations clean, or turning ML models into apps people can actually try.</p>
-            <p>Currently looking for a full-stack or AI/ML internship where I can learn fast and ship real work.</p>
+          <div class="about-copy">
+            <span class="eyebrow">About</span>
+            <h2 class="section-title">Practical builder, always learning.</h2>
+            <p>I enjoy turning messy real-world problems into clean software — whether that's tracking 21 class project teams live, preventing duplicate campus event sign-ups, or wrapping an ML model in a usable web app.</p>
+            <p>Currently looking for an internship in full-stack development or AI/ML.</p>
           </div>
 
-          <div class="about-card">
-            <span class="mono-tag">Education</span>
-            <h3>Sagar Institute of Science Technology &amp; Research (SISTec-R)</h3>
-            <p class="edu-degree">B.Tech in Computer Science &amp; Engineering (AI/ML)</p>
-            <p class="edu-location">Bhopal, Madhya Pradesh · RGPV · 2024 – 2028</p>
-
-            <dl class="edu-facts">
+          <div class="glass-card edu-card">
+            <span class="eyebrow">Education</span>
+            <h3>SISTec-R, Bhopal</h3>
+            <p class="edu-sub">B.Tech CSE (AI/ML) · RGPV · 2024 – 2028</p>
+            <div class="edu-grid">
               <div>
-                <dt>CGPA</dt>
-                <dd>7.6 / 10 (current)</dd>
+                <span class="edu-val">7.6</span>
+                <span class="edu-lbl">CGPA</span>
               </div>
               <div>
-                <dt>Class XII (MPBSE)</dt>
-                <dd>71.6% · 2024</dd>
+                <span class="edu-val">71.6%</span>
+                <span class="edu-lbl">Class XII</span>
               </div>
               <div>
-                <dt>Class X (MPBSE)</dt>
-                <dd>84.6% · 2022</dd>
+                <span class="edu-val">84.6%</span>
+                <span class="edu-lbl">Class X</span>
               </div>
-              <div>
-                <dt>Focus Areas</dt>
-                <dd>Full-Stack Web, APIs &amp; Applied ML</dd>
-              </div>
-            </dl>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-layout reveal">
-          <div class="contact-info">
-            <p class="eyebrow">05 · Contact</p>
-            <h2 class="section-title">Let's work together.</h2>
-            <p class="section-sub">Looking for a software development or AI/ML intern? Drop a message through the form or reach out directly — I usually reply within a day.</p>
+        <div class="contact-shell glass-card reveal">
+          <div class="contact-left">
+            <span class="eyebrow">Contact</span>
+            <h2 class="section-title">Let's build something <span class="grad-text">great.</span></h2>
+            <p class="section-sub">Open to internships and collaborations. Send a quick message or copy my email directly.</p>
 
-            <div class="direct-email-card">
-              <span class="mono-tag">Direct Email</span>
-              <a class="direct-email" href="mailto:pawandarwai59@gmail.com">pawandarwai59@gmail.com</a>
-              <div class="email-actions">
-                <button class="btn btn-sm btn-secondary copy-email-btn" type="button" data-email="pawandarwai59@gmail.com">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span>Copy address</span>
-                </button>
-                <a class="btn btn-sm btn-ghost" href="mailto:pawandarwai59@gmail.com">Open mail app</a>
-              </div>
-            </div>
+            <a class="contact-mail" href="mailto:pawandarwai59@gmail.com">pawandarwai59@gmail.com</a>
 
-            <div class="contact-links">
-              <a href="https://www.linkedin.com/in/pawan-darwai-02821238a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="assets/Pawan_Darwai_Resume.pdf" download>Resume (PDF) ↓</a>
+            <div class="contact-btns">
+              <button class="btn btn-sm btn-glass copy-email-btn" type="button" data-email="pawandarwai59@gmail.com">Copy Email</button>
+              <a class="btn btn-sm btn-glass" href="https://www.linkedin.com/in/pawan-darwai-02821238a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="btn btn-sm btn-glass" href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
 
-          <!-- Formspree Contact Form -->
-          <div class="contact-form-card">
-            <!-- Replace YOUR_FORM_ID below with your Formspree endpoint ID (from https://formspree.io) -->
-            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
-              <div class="form-group">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" placeholder="Your name or company" autocomplete="name" required>
-              </div>
-
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
-              </div>
-
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="4" placeholder="Tell me about the role, team, or project..." required></textarea>
-              </div>
-
-              <!-- Honeypot spam trap -->
-              <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-              <button class="btn btn-primary form-submit" type="submit" id="form-submit-btn">
-                <span>Send Message</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </button>
-
-              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
+          <form id="contact-form" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <div class="form-row">
+              <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" aria-label="Name" required>
+              <input id="email" name="email" type="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+            </div>
+            <textarea id="message" name="message" rows="4" placeholder="Write a quick message..." aria-label="Message" required></textarea>
+            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary form-submit" type="submit" id="form-submit-btn">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Pawan Darwai · Built with clean HTML, CSS &amp; JavaScript.</p>
-      <a href="#top" class="back-top">Back to top ↑</a>
+      <p>© <span id="year">2026</span> Pawan Darwai · Bhopal, Madhya Pradesh</p>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- Case-Study Modal / Drawer -->
+  <!-- Case-Study Modal -->
   <div class="modal-backdrop" id="case-modal" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close case study">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -484,7 +400,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="js/projects-data.js"></script>
