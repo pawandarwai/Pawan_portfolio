@@ -2,7 +2,8 @@
   'use strict';
 
   const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : [];
-  const projectsGrid = document.getElementById('projects-grid');
+  const featuredSlot = document.getElementById('featured-slot');
+  const projectList = document.getElementById('project-list');
   const filterTabs = document.querySelectorAll('.filter-tab');
   const modalBackdrop = document.getElementById('case-modal');
   const modalContent = document.getElementById('modal-content');
@@ -16,131 +17,37 @@
 
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* --------------------------------------------------------
-     Theme Toggle
-     -------------------------------------------------------- */
+  /* Theme Toggle */
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
+      const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('pd-theme', next); } catch (e) {}
     });
   }
 
-  /* --------------------------------------------------------
-     Subtle Rotating Role Line
-     -------------------------------------------------------- */
-  const roleEl = document.getElementById('rotating-role');
-  if (roleEl && !reducedMotion) {
-    const roles = ['full-stack web apps', 'serverless data pipelines', 'AI/ML prototypes', 'clean admin dashboards'];
-    let idx = 0;
-    setInterval(() => {
-      idx = (idx + 1) % roles.length;
-      roleEl.style.opacity = '0';
-      setTimeout(() => {
-        roleEl.textContent = roles[idx];
-        roleEl.style.opacity = '1';
-      }, 240);
-    }, 2800);
-  }
-
-  /* --------------------------------------------------------
-     Lightweight Ambient Constellation Canvas
-     -------------------------------------------------------- */
-  const canvas = document.getElementById('ambient-canvas');
-  if (canvas && canvas.getContext && !reducedMotion) {
-    const ctx = canvas.getContext('2d');
-    let nodes = [];
-    let W = 0;
-    let H = 0;
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(Math.floor(W / 42), 36);
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22
-      }));
-    }
-
-    function draw() {
-      const styles = getComputedStyle(document.documentElement);
-      const dotColor = styles.getPropertyValue('--dot-color').trim() || 'rgba(165,185,255,.22)';
-      const isDark = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark';
-
-      ctx.clearRect(0, 0, W, H);
-      for (const n of nodes) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > W) n.vx *= -1;
-        if (n.y < 0 || n.y > H) n.vy *= -1;
-      }
-
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-          if (d < 130) {
-            const alpha = (isDark ? 0.07 : 0.05) * (1 - d / 130);
-            ctx.strokeStyle = isDark
-              ? `rgba(255, 255, 255, ${alpha})`
-              : `rgba(0, 0, 0, ${alpha})`;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
-          }
-        }
-        ctx.fillStyle = dotColor;
-        ctx.beginPath();
-        ctx.arc(nodes[i].x, nodes[i].y, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-
-    resize();
-    draw();
-    window.addEventListener('resize', resize);
-  }
-
-  /* --------------------------------------------------------
-     Mobile Menu
-     -------------------------------------------------------- */
+  /* Mobile Menu */
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
-
   function setMenuOpen(open) {
     if (!menuToggle || !mobileMenu) return;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobileMenu.hidden = !open;
   }
-
   if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
-    });
+    menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
     mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenuOpen(false)));
   }
 
-  /* --------------------------------------------------------
-     Toast & Copy Email
-     -------------------------------------------------------- */
+  /* Toast & Copy Email */
   function showToast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2500);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
   }
 
   document.querySelectorAll('.copy-email-btn').forEach((btn) => {
@@ -169,88 +76,65 @@
       .replace(/'/g, '&#39;');
   }
 
-  /* --------------------------------------------------------
-     Minimal Architectural Project Covers (until real screenshots)
-     -------------------------------------------------------- */
-  const coverConfig = {
-    hub: {
-      domain: 'Web Portal',
-      meta: '21 teams · live sync',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>`
-    },
-    events: {
-      domain: 'Event Platform',
-      meta: 'Seat locking · API',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`
-    },
-    erp: {
-      domain: 'Campus ERP',
-      meta: 'Flask · MongoDB · RBAC',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>`
-    },
-    bhoomi: {
-      domain: 'Agri-Tech ML',
-      meta: 'CNN · Leaf scan',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`
-    },
-    alumni: {
-      domain: 'Mentorship App',
-      meta: 'Python · MongoDB',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
-    }
-  };
+  /* Render Featured Spotlight + Clean Project Rows */
+  function renderWork(filter = 'all') {
+    if (!featuredSlot || !projectList) return;
 
-  /* --------------------------------------------------------
-     Render Project Cards
-     -------------------------------------------------------- */
-  function renderProjects(filter = 'all') {
-    if (!projectsGrid) return;
     const filtered = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter));
+    const featured = filter === 'all' ? filtered.find((p) => p.featured) : null;
+    const rows = featured ? filtered.filter((p) => p.id !== featured.id) : filtered;
 
-    projectsGrid.innerHTML = filtered
-      .map((p, idx) => {
-        const isFeatured = filter === 'all' && p.featured;
-        const c = coverConfig[p.mockType] || coverConfig.hub;
-        const num = String(idx + 1).padStart(2, '0');
-        const visual = p.image
-          ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)} screenshot" loading="lazy">`
-          : `<div class="pro-cover" aria-hidden="true">
-              <div class="pro-cover-top">
-                <span class="pro-index">${num}</span>
-                <span class="pro-icon">${c.icon}</span>
-              </div>
-              <div class="pro-cover-bottom">
-                <span class="pro-domain">${escapeHtml(c.domain)}</span>
-                <span class="pro-meta-mini">${escapeHtml(c.meta)}</span>
-              </div>
-            </div>`;
+    if (featured) {
+      const rightPanel = featured.image
+        ? `<div class="spotlight-img"><img src="${escapeHtml(featured.image)}" alt="${escapeHtml(featured.title)} screenshot" loading="lazy"></div>`
+        : `<div class="spotlight-facts">
+            <div><strong>21 Teams</strong><span>Tracked across 3 evaluation phases</span></div>
+            <div><strong>Serverless</strong><span>Google Sheets + Apps Script API</span></div>
+            <div><strong>One-Click Sync</strong><span>GitHub REST admin + PDF/CSV export</span></div>
+          </div>`;
 
-        const chips = p.tech.slice(0, isFeatured ? 4 : 3).map((t) => `<span>${escapeHtml(t)}</span>`).join('');
-        const live = p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : '';
-        const repo = p.repoUrl ? `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">Code ↗</a>` : '';
+      featuredSlot.innerHTML = `
+        <article class="spotlight">
+          <div>
+            <span class="spotlight-badge">Live · Featured Project</span>
+            <h3>${escapeHtml(featured.title)}</h3>
+            <p>${escapeHtml(featured.summary)}</p>
+            <div class="spotlight-actions">
+              ${featured.liveUrl ? `<a class="btn btn-sm btn-accent" href="${escapeHtml(featured.liveUrl)}" target="_blank" rel="noopener noreferrer">Live site ↗</a>` : ''}
+              ${featured.repoUrl ? `<a class="btn btn-sm btn-outline" href="${escapeHtml(featured.repoUrl)}" target="_blank" rel="noopener noreferrer">Source code</a>` : ''}
+              <button class="btn btn-sm btn-outline open-case-btn" type="button" data-project-id="${escapeHtml(featured.id)}">Case study</button>
+            </div>
+          </div>
+          ${rightPanel}
+        </article>`;
+    } else {
+      featuredSlot.innerHTML = '';
+    }
 
+    projectList.innerHTML = rows
+      .map((p, i) => {
+        const idx = String(featured ? i + 2 : i + 1).padStart(2, '0');
+        const tags = p.tech.slice(0, 2).map((t) => `<span>${escapeHtml(t)}</span>`).join('');
         return `
-          <article class="project-card${isFeatured ? ' is-featured' : ''}">
-            <div class="project-visual">${visual}</div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="badge-pill ${escapeHtml(p.statusType)}">${escapeHtml(p.status)}</span>
-                <span class="mono-date">${escapeHtml(p.date)}</span>
+          <article class="project-row">
+            <span class="row-idx">${idx}</span>
+            <div class="row-main">
+              <div class="row-title-line">
+                <h3>${escapeHtml(p.title)}</h3>
+                <span class="status-tag ${escapeHtml(p.statusType)}">${escapeHtml(p.status)}</span>
               </div>
-              <h3>${escapeHtml(p.title)}</h3>
-              <p class="card-desc">${escapeHtml(p.summary)}</p>
-              <div class="chip-row">${chips}</div>
-              <div class="project-actions">
-                <button class="card-cta open-case-btn" type="button" data-project-id="${escapeHtml(p.id)}">Case study →</button>
-                <div class="ext-links">${live}${repo}</div>
-              </div>
+              <p class="row-desc">${escapeHtml(p.summary)}</p>
+            </div>
+            <div class="row-right">
+              <div class="row-tags">${tags}</div>
+              <button class="row-btn open-case-btn" type="button" data-project-id="${escapeHtml(p.id)}">Details →</button>
             </div>
           </article>`;
       })
       .join('');
   }
 
-  renderProjects('all');
+  renderWork('all');
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -260,25 +144,23 @@
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      renderProjects(f);
+      renderWork(f);
     });
   });
 
-  /* --------------------------------------------------------
-     Case-Study Modal
-     -------------------------------------------------------- */
+  /* Case-Study Modal */
   function openCaseStudy(id) {
     const p = projects.find((item) => item.id === id);
     if (!p || !modalBackdrop || !modalContent) return;
     lastFocusedEl = document.activeElement;
     const cs = p.caseStudy || {};
 
-    const liveBtn = p.liveUrl ? `<a class="btn btn-primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>` : '';
-    const repoBtn = p.repoUrl ? `<a class="btn btn-glass" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">View Code ↗</a>` : '';
+    const liveBtn = p.liveUrl ? `<a class="btn btn-accent" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Open live site ↗</a>` : '';
+    const repoBtn = p.repoUrl ? `<a class="btn btn-outline" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">View code ↗</a>` : '';
 
     modalContent.innerHTML = `
       <div class="modal-header">
-        <span class="badge-pill ${escapeHtml(p.statusType)}">${escapeHtml(p.status)} · ${escapeHtml(p.date)}</span>
+        <span class="status-tag ${escapeHtml(p.statusType)}">${escapeHtml(p.status)} · ${escapeHtml(p.date)}</span>
         <h2 id="modal-title">${escapeHtml(p.title)}</h2>
         <p>${escapeHtml(p.role)}</p>
       </div>
@@ -286,7 +168,7 @@
       <div class="modal-section"><h3>Approach</h3><p>${escapeHtml(cs.solution || '')}</p></div>
       <div class="modal-section"><h3>Highlights</h3><ul>${(cs.highlights || p.impact).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div>
       <div class="modal-section"><h3>Outcome</h3><p>${escapeHtml(cs.outcome || '')}</p></div>
-      <div class="modal-section"><h3>Stack</h3><div class="chip-row">${p.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div></div>
+      <div class="modal-section"><h3>Stack</h3><div class="tag-group">${p.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div></div>
       ${liveBtn || repoBtn ? `<div class="modal-actions">${liveBtn}${repoBtn}</div>` : ''}
     `;
 
@@ -310,10 +192,8 @@
   if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeCaseStudy(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeCaseStudy(); setMenuOpen(false); } });
 
-  /* --------------------------------------------------------
-     Active Nav & Scroll Reveal
-     -------------------------------------------------------- */
-  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  /* Active Nav & Scroll Reveal */
+  const navLinks = document.querySelectorAll('.nav a[href^="#"]');
   const sections = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window) {
     const navObs = new IntersectionObserver((entries) => {
@@ -336,15 +216,13 @@
           revObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     revealEls.forEach((el) => revObs.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* --------------------------------------------------------
-     Formspree Contact Form
-     -------------------------------------------------------- */
+  /* Formspree Contact Form */
   const form = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('form-submit-btn');
@@ -389,7 +267,7 @@
           showToast('Message sent!');
         } else {
           formStatus.className = 'form-status is-error';
-          formStatus.textContent = 'Something went wrong. Please email me directly.';
+          formStatus.textContent = 'Could not send message. Please email me directly.';
         }
       } catch (err) {
         formStatus.className = 'form-status is-error';
