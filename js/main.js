@@ -2,9 +2,8 @@
   'use strict';
 
   const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : [];
-  const featuredSlot = document.getElementById('featured-slot');
-  const projectList = document.getElementById('project-list');
-  const filterTabs = document.querySelectorAll('.filter-tab');
+  const projectsGrid = document.getElementById('projects-grid');
+  const filterTabs = document.querySelectorAll('.filter-pill');
   const modalBackdrop = document.getElementById('case-modal');
   const modalContent = document.getElementById('modal-content');
   const modalCloseBtn = document.getElementById('modal-close');
@@ -21,7 +20,7 @@
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+      const next = (document.documentElement.getAttribute('data-theme') || 'light') === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('pd-theme', next); } catch (e) {}
     });
@@ -76,65 +75,74 @@
       .replace(/'/g, '&#39;');
   }
 
-  /* Render Featured Spotlight + Clean Project Rows */
-  function renderWork(filter = 'all') {
-    if (!featuredSlot || !projectList) return;
+  const taglines = {
+    'sistec-event-hub': 'Zero-cost Campus Event & Registration Portal',
+    'aiml-project-hub': 'Serverless Team Project Tracking Portal',
+    'college-erp': 'Role-Based Student, Attendance & Fee System',
+    bhoomitech: 'Agri-Tech Leaf Disease Detection AI',
+    'alumni-connect': 'Student–Alumni Mentorship Platform'
+  };
 
-    const filtered = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter));
-    const featured = filter === 'all' ? filtered.find((p) => p.featured) : null;
-    const rows = featured ? filtered.filter((p) => p.id !== featured.id) : filtered;
-
-    if (featured) {
-      const rightPanel = featured.image
-        ? `<div class="spotlight-img"><img src="${escapeHtml(featured.image)}" alt="${escapeHtml(featured.title)} screenshot" loading="lazy"></div>`
-        : `<div class="spotlight-facts">
-            <div><strong>Solo &amp; Team</strong><span>Dynamic event &amp; hackathon registration</span></div>
-            <div><strong>LockService</strong><span>Duplicate blocking &amp; safe seat limits</span></div>
-            <div><strong>Admin Portal</strong><span>WebP uploads, passes, certificates &amp; CSV</span></div>
-          </div>`;
-
-      featuredSlot.innerHTML = `
-        <article class="spotlight">
-          <div>
-            <span class="spotlight-badge">Live · Featured Project</span>
-            <h3>${escapeHtml(featured.title)}</h3>
-            <p>${escapeHtml(featured.summary)}</p>
-            <div class="spotlight-actions">
-              ${featured.liveUrl ? `<a class="btn btn-sm btn-accent" href="${escapeHtml(featured.liveUrl)}" target="_blank" rel="noopener noreferrer">Live site ↗</a>` : ''}
-              ${featured.repoUrl ? `<a class="btn btn-sm btn-outline" href="${escapeHtml(featured.repoUrl)}" target="_blank" rel="noopener noreferrer">Source code</a>` : ''}
-              <button class="btn btn-sm btn-outline open-case-btn" type="button" data-project-id="${escapeHtml(featured.id)}">Case study</button>
-            </div>
-          </div>
-          ${rightPanel}
-        </article>`;
-    } else {
-      featuredSlot.innerHTML = '';
+  function categoryMeta(p) {
+    if (p.categories.includes('aiml')) {
+      return {
+        label: 'AI / ML',
+        icon: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>`
+      };
     }
+    return {
+      label: 'Full-Stack',
+      icon: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+    };
+  }
 
-    projectList.innerHTML = rows
+  /* Render 3-Column Soft Sand Project Cards */
+  function renderProjects(filter = 'all') {
+    if (!projectsGrid) return;
+    const filtered = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter));
+
+    projectsGrid.innerHTML = filtered
       .map((p, i) => {
-        const idx = String(featured ? i + 2 : i + 1).padStart(2, '0');
-        const tags = p.tech.slice(0, 2).map((t) => `<span>${escapeHtml(t)}</span>`).join('');
+        const cat = categoryMeta(p);
+        const tagline = taglines[p.id] || p.role;
+        const shownTech = p.tech.slice(0, 3);
+        const extra = p.tech.length - shownTech.length;
+        const tagsHtml =
+          shownTech.map((t) => `<span>${escapeHtml(t)}</span>`).join('') +
+          (extra > 0 ? `<span class="more-tag">+${extra} more</span>` : '');
+
+        const liveLink = p.liveUrl
+          ? `<a class="proj-link" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" data-stop="true">Live ↗</a>`
+          : '';
+        const repoLink = p.repoUrl
+          ? `<a class="proj-link" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" data-stop="true">Code ↗</a>`
+          : '';
+
         return `
-          <article class="project-row">
-            <span class="row-idx">${idx}</span>
-            <div class="row-main">
-              <div class="row-title-line">
-                <h3>${escapeHtml(p.title)}</h3>
-                <span class="status-tag ${escapeHtml(p.statusType)}">${escapeHtml(p.status)}</span>
-              </div>
-              <p class="row-desc">${escapeHtml(p.summary)}</p>
+          <article class="sand-card proj-card open-case-btn" style="animation-delay:${i * 55}ms" tabindex="0" role="button" data-project-id="${escapeHtml(p.id)}" aria-label="View details for ${escapeHtml(p.title)}">
+            <div class="proj-top">
+              <span class="proj-cat">${cat.icon} ${escapeHtml(cat.label)}</span>
+              <span class="proj-badge ${escapeHtml(p.statusType)}">${escapeHtml(p.status)}</span>
             </div>
-            <div class="row-right">
-              <div class="row-tags">${tags}</div>
-              <button class="row-btn open-case-btn" type="button" data-project-id="${escapeHtml(p.id)}">Details →</button>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p class="proj-tagline">${escapeHtml(tagline)}</p>
+            <p class="proj-desc">${escapeHtml(p.summary)}</p>
+            <span class="proj-date">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              ${escapeHtml(p.date)}
+            </span>
+            <div class="proj-tags">${tagsHtml}</div>
+            <div class="proj-footer">
+              ${liveLink}
+              ${repoLink}
+              ${!liveLink && !repoLink ? '<span class="proj-link">Details →</span>' : ''}
             </div>
           </article>`;
       })
       .join('');
   }
 
-  renderWork('all');
+  renderProjects('all');
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -144,7 +152,7 @@
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      renderWork(f);
+      renderProjects(f);
     });
   });
 
@@ -155,20 +163,20 @@
     lastFocusedEl = document.activeElement;
     const cs = p.caseStudy || {};
 
-    const liveBtn = p.liveUrl ? `<a class="btn btn-accent" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Open live site ↗</a>` : '';
-    const repoBtn = p.repoUrl ? `<a class="btn btn-outline" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">View code ↗</a>` : '';
+    const liveBtn = p.liveUrl ? `<a class="btn-pill btn-primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>` : '';
+    const repoBtn = p.repoUrl ? `<a class="btn-pill btn-secondary" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">View Code ↗</a>` : '';
 
     modalContent.innerHTML = `
       <div class="modal-header">
-        <span class="status-tag ${escapeHtml(p.statusType)}">${escapeHtml(p.status)} · ${escapeHtml(p.date)}</span>
+        <span class="proj-badge ${escapeHtml(p.statusType)}">${escapeHtml(p.status)} · ${escapeHtml(p.date)}</span>
         <h2 id="modal-title">${escapeHtml(p.title)}</h2>
         <p>${escapeHtml(p.role)}</p>
       </div>
       <div class="modal-section"><h3>Problem</h3><p>${escapeHtml(cs.problem || p.summary)}</p></div>
       <div class="modal-section"><h3>Approach</h3><p>${escapeHtml(cs.solution || '')}</p></div>
-      <div class="modal-section"><h3>Highlights</h3><ul>${(cs.highlights || p.impact).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div>
+      <div class="modal-section"><h3>Key Highlights</h3><ul>${(cs.highlights || p.impact).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div>
       <div class="modal-section"><h3>Outcome</h3><p>${escapeHtml(cs.outcome || '')}</p></div>
-      <div class="modal-section"><h3>Stack</h3><div class="tag-group">${p.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div></div>
+      <div class="modal-section"><h3>Tech Stack</h3><div class="proj-tags">${p.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div></div>
       ${liveBtn || repoBtn ? `<div class="modal-actions">${liveBtn}${repoBtn}</div>` : ''}
     `;
 
@@ -185,14 +193,23 @@
   }
 
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-stop="true"]')) return;
     const trigger = e.target.closest('.open-case-btn');
     if (trigger) openCaseStudy(trigger.dataset.projectId);
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeCaseStudy(); setMenuOpen(false); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('proj-card')) {
+      e.preventDefault();
+      openCaseStudy(e.target.dataset.projectId);
+    }
+  });
+
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeCaseStudy);
   if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeCaseStudy(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeCaseStudy(); setMenuOpen(false); } });
 
-  /* Active Nav & Scroll Reveal */
+  /* Active Nav Underline & Scroll Reveal */
   const navLinks = document.querySelectorAll('.nav a[href^="#"]');
   const sections = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window) {
@@ -221,6 +238,145 @@
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
+
+  /* --------------------------------------------------------
+     Scroll Progress Bar
+     -------------------------------------------------------- */
+  const progressBar = document.getElementById('scroll-progress-bar');
+  if (progressBar) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct.toFixed(1) + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* --------------------------------------------------------
+     Live GitHub Activity Snapshot (cached in sessionStorage)
+     -------------------------------------------------------- */
+  const ghReposEl = document.getElementById('gh-repos');
+  const ghFollowersEl = document.getElementById('gh-followers');
+  const ghLatestEl = document.getElementById('gh-latest');
+
+  function applyGhData(data) {
+    if (ghReposEl) ghReposEl.textContent = String(data.repos);
+    if (ghFollowersEl) ghFollowersEl.textContent = String(data.followers);
+    if (ghLatestEl) ghLatestEl.textContent = data.latest;
+  }
+
+  if (ghReposEl && ghFollowersEl && ghLatestEl) {
+    try {
+      const cached = sessionStorage.getItem('pd-gh-stats');
+      if (cached) {
+        applyGhData(JSON.parse(cached));
+      } else {
+        Promise.all([
+          fetch('https://api.github.com/users/pawandarwai').then((r) => (r.ok ? r.json() : null)),
+          fetch('https://api.github.com/users/pawandarwai/repos?sort=updated&per_page=1').then((r) => (r.ok ? r.json() : null))
+        ])
+          .then(([user, repos]) => {
+            if (!user) return;
+            const info = {
+              repos: user.public_repos ?? '—',
+              followers: user.followers ?? '—',
+              latest: Array.isArray(repos) && repos[0] ? repos[0].name : '—'
+            };
+            applyGhData(info);
+            try { sessionStorage.setItem('pd-gh-stats', JSON.stringify(info)); } catch (e) {}
+          })
+          .catch(() => {
+            applyGhData({ repos: '—', followers: '—', latest: 'sistec_event_hub' });
+          });
+      }
+    } catch (e) {}
+  }
+
+  /* --------------------------------------------------------
+     Command Palette (Ctrl + K / Cmd + K)
+     -------------------------------------------------------- */
+  const cmdModal = document.getElementById('cmd-modal');
+  const cmdOpenBtn = document.getElementById('cmd-open');
+  const cmdInput = document.getElementById('cmd-input');
+  const cmdList = document.getElementById('cmd-list');
+  let cmdIndex = 0;
+
+  const commands = [
+    { label: 'Go to Projects', hint: 'Section', run: () => { location.hash = '#projects'; } },
+    { label: 'Go to Hackathons', hint: 'Section', run: () => { location.hash = '#hackathons'; } },
+    { label: 'Go to Skills', hint: 'Section', run: () => { location.hash = '#skills'; } },
+    { label: 'Go to Education', hint: 'Section', run: () => { location.hash = '#education'; } },
+    { label: 'Go to About Me', hint: 'Section', run: () => { location.hash = '#about'; } },
+    { label: 'Go to Contact', hint: 'Section', run: () => { location.hash = '#contact'; } },
+    ...projects.map((p) => ({ label: p.title, hint: 'Case study', run: () => openCaseStudy(p.id) })),
+    { label: 'Copy Email (pawandarwai59@gmail.com)', hint: 'Action', run: () => document.querySelector('.copy-email-btn')?.click() },
+    { label: 'Download Resume (PDF)', hint: 'File', run: () => { const a = document.createElement('a'); a.href = 'assets/Pawan_Darwai_Resume.pdf'; a.download = ''; a.click(); } },
+    { label: 'Toggle Light / Dark Theme', hint: 'Theme', run: () => themeToggle?.click() },
+    { label: 'Open GitHub Profile', hint: 'External', run: () => window.open('https://github.com/pawandarwai', '_blank', 'noopener') },
+    { label: 'Open LinkedIn Profile', hint: 'External', run: () => window.open('https://www.linkedin.com/in/pawan-darwai-02821238a', '_blank', 'noopener') }
+  ];
+
+  function getFilteredCmds() {
+    const q = (cmdInput ? cmdInput.value : '').trim().toLowerCase();
+    return q ? commands.filter((c) => (c.label + ' ' + c.hint).toLowerCase().includes(q)) : commands;
+  }
+
+  function renderCmdList() {
+    if (!cmdList) return;
+    const list = getFilteredCmds();
+    if (!list.length) {
+      cmdList.innerHTML = '<div class="cmd-empty">No matching commands.</div>';
+      return;
+    }
+    cmdIndex = Math.min(cmdIndex, list.length - 1);
+    cmdList.innerHTML = list
+      .map((c, i) => `<button type="button" class="cmd-item${i === cmdIndex ? ' is-selected' : ''}" data-cmd-i="${i}" role="option"><span>${escapeHtml(c.label)}</span><small>${escapeHtml(c.hint)}</small></button>`)
+      .join('');
+  }
+
+  function openCmd() {
+    if (!cmdModal) return;
+    cmdModal.hidden = false;
+    cmdIndex = 0;
+    if (cmdInput) { cmdInput.value = ''; cmdInput.focus(); }
+    renderCmdList();
+  }
+
+  function closeCmd() {
+    if (!cmdModal || cmdModal.hidden) return;
+    cmdModal.hidden = true;
+  }
+
+  if (cmdOpenBtn) cmdOpenBtn.addEventListener('click', openCmd);
+  if (cmdModal) cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmd(); });
+  if (cmdInput) {
+    cmdInput.addEventListener('input', () => { cmdIndex = 0; renderCmdList(); });
+    cmdInput.addEventListener('keydown', (e) => {
+      const list = getFilteredCmds();
+      if (e.key === 'ArrowDown') { e.preventDefault(); cmdIndex = (cmdIndex + 1) % Math.max(list.length, 1); renderCmdList(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIndex = (cmdIndex - 1 + Math.max(list.length, 1)) % Math.max(list.length, 1); renderCmdList(); }
+      else if (e.key === 'Enter' && list[cmdIndex]) { e.preventDefault(); closeCmd(); list[cmdIndex].run(); }
+    });
+  }
+  if (cmdList) {
+    cmdList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cmd-item');
+      if (!btn) return;
+      const list = getFilteredCmds();
+      const chosen = list[Number(btn.dataset.cmdI)];
+      if (chosen) { closeCmd(); chosen.run(); }
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdModal && !cmdModal.hidden) closeCmd(); else openCmd();
+    } else if (e.key === 'Escape') {
+      closeCmd();
+    }
+  });
 
   /* Formspree Contact Form */
   const form = document.getElementById('contact-form');

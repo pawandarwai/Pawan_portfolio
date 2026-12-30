@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pawan Darwai — Full-Stack &amp; AI/ML Developer</title>
   <meta name="description" content="Portfolio of Pawan Darwai, 3rd-year B.Tech CSE (AI/ML) student at SISTec-R, Bhopal. Full-stack web apps, serverless pipelines, and machine learning prototypes.">
   <meta name="author" content="Pawan Darwai">
-  <meta name="theme-color" content="#0D1117">
+  <meta name="theme-color" content="#FDFDF3">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pawan Darwai — Full-Stack &amp; AI/ML Developer">
@@ -17,9 +17,10 @@
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
+  <!-- Fonts: Outfit / Plus Jakarta Sans (clean geometric display like reference) + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 
@@ -46,7 +47,7 @@
     (function () {
       try {
         var saved = localStorage.getItem('pd-theme');
-        document.documentElement.setAttribute('data-theme', saved || 'dark');
+        document.documentElement.setAttribute('data-theme', saved || 'light');
       } catch (e) {}
     })();
   </script>
@@ -57,39 +58,42 @@
   <!-- Header -->
   <header class="header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="Pawan Darwai home">
-        <span class="logo-dot" aria-hidden="true"></span>
-        <span>Pawan Darwai</span>
-      </a>
+      <a href="#top" class="logo" aria-label="Pawan Darwai home">Pawan</a>
 
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#hackathons">Hackathons</a>
         <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <button class="cmd-trigger" id="cmd-open" type="button" aria-label="Open quick command menu" title="Quick jump (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <a class="nav-resume" href="assets/Pawan_Darwai_Resume.pdf" download>Resume</a>
+
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
         </button>
 
-        <a class="btn btn-sm btn-accent header-resume" href="assets/Pawan_Darwai_Resume.pdf" download>Resume</a>
-
         <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -97,237 +101,281 @@
       </div>
     </div>
 
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="container mobile-menu-inner">
-        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#hackathons">Hackathons</a>
         <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a class="btn btn-accent" href="assets/Pawan_Darwai_Resume.pdf" download>Download Resume (PDF)</a>
+        <a class="btn-pill btn-primary mobile-resume" href="assets/Pawan_Darwai_Resume.pdf" download>Download Resume</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Asymmetric Two-Column Hero -->
+    <!-- Centered Editorial Hero -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-left">
-          <p class="eyebrow-status">
-            <span class="live-dot" aria-hidden="true"></span>
-            Available for Internships · Bhopal, IN
-          </p>
-
-          <h1 class="hero-name">Pawan Darwai</h1>
-          <p class="hero-subtitle">Full-Stack &amp; AI/ML Developer</p>
-
-          <p class="hero-bio">
-            3rd-year B.Tech CSE (AI/ML) student at SISTec-R, Bhopal. I build fast web applications, serverless data pipelines, and practical machine learning prototypes.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-accent" href="#work">View selected work</a>
-            <a class="btn btn-outline" href="assets/Pawan_Darwai_Resume.pdf" download>Resume (PDF)</a>
-          </div>
-
-          <div class="social-row">
-            <a href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/pawan-darwai-02821238a" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-              <span>LinkedIn</span>
-            </a>
-            <button class="social-copy copy-email-btn" type="button" data-email="pawandarwai59@gmail.com">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>pawandarwai59@gmail.com</span>
-            </button>
-          </div>
+      <div class="container hero-center">
+        <div class="avatar" aria-hidden="true">
+          <span>PD</span>
         </div>
 
-        <!-- Clean Recruiter Quick-Snapshot Card -->
-        <aside class="snapshot-card" aria-label="Quick profile summary">
-          <div class="snapshot-row">
-            <span class="snap-k">Education</span>
-            <span class="snap-v">B.Tech CSE (AI/ML)</span>
-          </div>
-          <div class="snapshot-row">
-            <span class="snap-k">Institute</span>
-            <span class="snap-v">SISTec-R, Bhopal (RGPV)</span>
-          </div>
-          <div class="snapshot-row">
-            <span class="snap-k">Batch</span>
-            <span class="snap-v">2024 – 2028 · 7.6 CGPA</span>
-          </div>
-          <div class="snapshot-row">
-            <span class="snap-k">Core Stack</span>
-            <span class="snap-v">Python · Flask · JS · MongoDB</span>
-          </div>
-          <div class="snapshot-stats">
-            <div>
-              <strong>21</strong>
-              <span>Teams live</span>
-            </div>
-            <div>
-              <strong>3+</strong>
-              <span>Projects</span>
-            </div>
-            <div>
-              <strong>2</strong>
-              <span>Hackathons</span>
-            </div>
-          </div>
-        </aside>
+        <h1 class="hero-name">Pawan Darwai</h1>
+
+        <p class="hero-bio">
+          Full-stack &amp; AI/ML developer in the making at <span class="teal-text">SISTec-R, Bhopal</span>.
+          I built and shipped <a class="teal-link" href="https://pawandarwai.github.io/sistec_event_hub/" target="_blank" rel="noopener noreferrer">SISTec Event Hub</a>
+          and <a class="teal-link" href="https://pawandarwai.github.io/AIML_Project_Hub/" target="_blank" rel="noopener noreferrer">AIML Project Hub</a>
+          using zero-cost serverless pipelines.
+        </p>
+
+        <p class="hero-sub">
+          3rd-year B.Tech CSE (AI/ML) · 2024 – 2028 · CGPA 7.6 · Open to internships.
+        </p>
+
+        <div class="hero-badges">
+          <span>Full-Stack Web</span>
+          <span>AI / ML</span>
+          <span>2 Hackathons</span>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn-pill btn-primary" href="#contact">Get in touch</a>
+          <a class="btn-pill btn-secondary" href="assets/Pawan_Darwai_Resume.pdf" download>Resume (PDF)</a>
+        </div>
       </div>
     </section>
 
-    <!-- Selected Work (Featured Spotlight + Clean Editorial Index) -->
-    <section class="section" id="work">
+    <!-- Projects (3-column soft sand cards) -->
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-label">Selected Work</span>
-            <h2>Projects</h2>
-          </div>
-          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="fullstack">Full-Stack</button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="aiml">AI / ML</button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="hackathon">Hackathons</button>
+        <div class="section-center reveal">
+          <h2 class="section-title">Projects</h2>
+          <p class="section-sub">Built for campus teams, events, and hackathons — practical tools that ship.</p>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter projects">
+            <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="fullstack">Full-Stack</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="aiml">AI / ML</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="hackathon">Hackathons</button>
           </div>
         </div>
 
-        <!-- Flagship Project Spotlight (shown on All tab) -->
-        <div id="featured-slot" class="reveal"></div>
+        <div class="projects-grid reveal" id="projects-grid" aria-live="polite">
+          <!-- Rendered from js/projects-data.js -->
+        </div>
 
-        <!-- Clean Editorial Project List -->
-        <div class="project-list reveal" id="project-list" aria-live="polite"></div>
+        <div class="center-cta reveal">
+          <a class="btn-pill btn-primary" href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            <span>View All on GitHub</span>
+          </a>
+        </div>
+
+        <!-- Live GitHub Activity Strip -->
+        <div class="sand-card gh-strip reveal" id="gh-strip" aria-live="polite">
+          <div class="gh-head">
+            <span class="gh-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+              Live GitHub Snapshot · @pawandarwai
+            </span>
+            <a class="proj-link" href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">Profile ↗</a>
+          </div>
+          <div class="gh-metrics" id="gh-metrics">
+            <div class="gh-stat"><strong id="gh-repos">—</strong><span>Public Repos</span></div>
+            <div class="gh-stat"><strong id="gh-followers">—</strong><span>Followers</span></div>
+            <div class="gh-stat"><strong id="gh-latest">—</strong><span>Latest Updated Repo</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Hackathons -->
-    <section class="section section-border" id="hackathons">
+    <section class="section" id="hackathons">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-label">Competitions</span>
-            <h2>Hackathons</h2>
-          </div>
+        <div class="section-center reveal">
+          <h2 class="section-title teal-heading">Hackathons</h2>
+          <p class="section-sub">Working prototypes built with a team under tight deadlines.</p>
         </div>
 
-        <div class="hack-list reveal">
-          <button class="hack-row open-case-btn" type="button" data-project-id="bhoomitech">
-            <span class="hack-date">Jan – Feb 2026</span>
-            <span class="hack-main">
-              <strong>Technocrats Innovation Challenge 2K26</strong>
-              <span>BhoomiTech — CNN crop disease detection prototype &amp; farmer web UI</span>
-            </span>
-            <span class="hack-arrow" aria-hidden="true">→</span>
-          </button>
+        <div class="hack-grid reveal">
+          <article class="sand-card hack-card">
+            <div class="hack-head">
+              <h3>Technocrats Innovation Challenge 2K26</h3>
+              <span class="status-amber">Jan – Feb 2026</span>
+            </div>
+            <p class="card-text">Built <strong>BhoomiTech</strong>, a smart agriculture web prototype with a CNN model that detects crop diseases from leaf images and offers care recommendations.</p>
+            <p class="contrib-text"><strong>My Role:</strong> ML pipeline integration, farmer-facing web interface, and live demo pitch to judges.</p>
+            <div class="inline-tags">
+              <span>Python</span>
+              <span>CNN</span>
+              <span>Scikit-learn</span>
+              <span>JavaScript</span>
+            </div>
+            <button class="btn-card open-case-btn" type="button" data-project-id="bhoomitech">View Details</button>
+          </article>
 
-          <button class="hack-row open-case-btn" type="button" data-project-id="alumni-connect">
-            <span class="hack-date">2025</span>
-            <span class="hack-main">
-              <strong>Smart India Hackathon 2025</strong>
-              <span>Alumni Connect — Python backend &amp; MongoDB mentor-matching schema</span>
-            </span>
-            <span class="hack-arrow" aria-hidden="true">→</span>
-          </button>
+          <article class="sand-card hack-card">
+            <div class="hack-head">
+              <h3>Smart India Hackathon 2025</h3>
+              <span class="status-amber">2025</span>
+            </div>
+            <p class="card-text">Built <strong>Alumni Connect</strong>, a student-alumni mentorship and networking platform created at SISTec-R, Bhopal.</p>
+            <p class="contrib-text"><strong>My Role:</strong> Designed the MongoDB schema for alumni profiles, experiences &amp; events, plus Python matching backend.</p>
+            <div class="inline-tags">
+              <span>Python</span>
+              <span>MongoDB</span>
+              <span>REST API</span>
+            </div>
+            <button class="btn-card open-case-btn" type="button" data-project-id="alumni-connect">View Details</button>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="section section-border" id="skills">
+    <!-- Skills (Centered 2x2 soft sand cards) -->
+    <section class="section" id="skills">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-label">Capabilities</span>
-            <h2>Skills &amp; Tools</h2>
-          </div>
+        <div class="section-center reveal">
+          <h2 class="section-title">Skills</h2>
         </div>
 
-        <div class="skills-table reveal">
-          <div class="skill-row">
-            <span class="skill-cat">Languages</span>
-            <div class="tag-group">
-              <span>Python</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
+        <div class="skills-grid reveal">
+          <div class="sand-card skill-card">
+            <h3>Programming</h3>
+            <div class="skill-items">
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.5 0-4 1-4 3v2h5v1H7c-2 0-4 1.5-4 4s1.5 4 3 4h2v-2c0-2 1.5-3 3-3h4c1.5 0 3-1 3-3V6c0-2-1.5-3-4-3Z"/><path d="M12 21c2.5 0 4-1 4-3v-2h-5v-1h6c2 0 4-1.5 4-4s-1.5-4-3-4h-2v2c0 2-1.5 3-3 3H9c-1.5 0-3 1-3 3v3c0 2 1.5 3 4 3Z"/></svg>Python</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M11 10v5a2 2 0 0 1-2 2M17 11.5c0-1-.8-1.5-1.8-1.5s-1.7.6-1.7 1.4c0 .9.8 1.2 1.8 1.5 1 .3 1.7.7 1.7 1.6 0 .9-.8 1.5-1.9 1.5s-1.8-.5-1.9-1.3"/></svg>JavaScript</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>HTML5</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l1.5 14L12 20l6.5-2L20 4H4Z"/><path d="M8 9h8l-.5 4L12 14.5 8.5 13"/></svg>CSS3</span>
             </div>
           </div>
-          <div class="skill-row">
-            <span class="skill-cat">Web &amp; Backend</span>
-            <div class="tag-group">
-              <span>Flask</span><span>REST APIs</span><span>Google Apps Script</span><span>GitHub REST</span><span>RBAC</span>
+
+          <div class="sand-card skill-card">
+            <h3>Web &amp; Backend</h3>
+            <div class="skill-items">
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>Flask</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l-4 2 4 2M17 10l4 2-4 2M14 5l-4 14"/></svg>REST APIs</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Google Apps Script</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>GitHub REST</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4Z"/><path d="M9 12l2 2 4-4"/></svg>RBAC</span>
             </div>
           </div>
-          <div class="skill-row">
-            <span class="skill-cat">AI / ML &amp; Data</span>
-            <div class="tag-group">
-              <span>Scikit-learn</span><span>CNN</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Regression</span><span>EDA</span><span>Statistics</span>
+
+          <div class="sand-card skill-card">
+            <h3>AI / ML &amp; Data</h3>
+            <div class="skill-items">
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>NumPy</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 10h18M3 15h18M3 20h18M9 5v15M15 5v15"/></svg>Pandas</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Matplotlib</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-6 6 2 9-4s6-6 9-1"/><path d="M3 21h18"/></svg>Seaborn</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Scikit-learn</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 8l3 3M7 16l3-3M14 11l3-3M14 13l3 3"/></svg>CNN</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M5 17L19 5"/><circle cx="8" cy="12" r="1"/><circle cx="13" cy="11" r="1"/><circle cx="16" cy="7" r="1"/></svg>Regression</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg>EDA</span>
             </div>
           </div>
-          <div class="skill-row">
-            <span class="skill-cat">Databases &amp; Tools</span>
-            <div class="tag-group">
-              <span>MongoDB</span><span>MongoDB Atlas</span><span>Git</span><span>GitHub Pages</span><span>VS Code</span><span>Colab</span>
+
+          <div class="sand-card skill-card">
+            <h3>Database &amp; Tools</h3>
+            <div class="skill-items">
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>MongoDB</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 0 1-.5-10A6 6 0 0 1 18 8a4 4 0 0 1-.5 11Z"/></svg>MongoDB Atlas</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 7l7 3.5M8.5 17l7-3.5"/></svg>Git</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>GitHub Pages</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h3"/></svg>VS Code</span>
+              <span class="skill-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 0 10M16 7a4 4 0 1 1 0 10M8 12h8"/></svg>Colab</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About & Education -->
-    <section class="section section-border" id="about">
+    <!-- Education (Centered wide sand card) -->
+    <section class="section" id="education">
       <div class="container">
-        <div class="about-grid reveal">
-          <div class="about-copy">
-            <span class="section-label">About</span>
-            <h2>Practical builder, always learning.</h2>
-            <p>I enjoy turning messy real-world problems into clean software — whether that's tracking 21 class project teams live, preventing duplicate campus event sign-ups, or wrapping an ML model in a usable web app.</p>
-            <p>Currently looking for an internship in full-stack development or AI/ML.</p>
-          </div>
+        <div class="section-center reveal">
+          <h2 class="section-title teal-heading">Education</h2>
+        </div>
 
-          <div class="edu-card">
-            <span class="section-label">Education</span>
-            <h3>SISTec-R, Bhopal</h3>
-            <p class="edu-sub">B.Tech CSE (AI/ML) · RGPV · 2024 – 2028</p>
-            <div class="edu-grid">
-              <div>
-                <span class="edu-val">7.6</span>
-                <span class="edu-lbl">CGPA</span>
-              </div>
-              <div>
-                <span class="edu-val">71.6%</span>
-                <span class="edu-lbl">Class XII</span>
-              </div>
-              <div>
-                <span class="edu-val">84.6%</span>
-                <span class="edu-lbl">Class X</span>
-              </div>
-            </div>
+        <div class="sand-card edu-card reveal">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
+            </svg>
           </div>
+          <h3>Sagar Institute of Science Technology &amp; Research, Bhopal</h3>
+          <p class="edu-degree">B.Tech in Computer Science &amp; Engineering (AI/ML) · RGPV</p>
+          <p class="edu-meta"><strong>Duration:</strong> 2024 – 2028</p>
+          <p class="edu-cgpa">CGPA: 7.6 / 10 (current)</p>
+
+          <h4 class="edu-subhead">Academic Highlights</h4>
+          <div class="edu-coursework">
+            <span>Class XII (MPBSE): 71.6% · 2024</span>
+            <span>Class X (MPBSE): 84.6% · 2022</span>
+            <span>Probability &amp; Statistics</span>
+            <span>Machine Learning &amp; EDA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me (Centered editorial paragraphs with teal highlights) -->
+    <section class="section" id="about">
+      <div class="container about-center reveal">
+        <h2 class="section-title teal-heading">About Me</h2>
+
+        <p>
+          I am a 3rd-year B.Tech CSE (AI/ML) student at <strong class="teal-text">SISTec-R, Bhopal</strong>.
+          I enjoy turning messy everyday problems into fast, clean web apps and practical machine learning prototypes.
+        </p>
+        <p>
+          Recently, I built <strong class="teal-text">SISTec Event Hub</strong> — a zero-cost campus event portal with solo/team registration, digital passes, certificates, and an admin dashboard — and <strong class="teal-text">AIML Project Hub</strong>, tracking 21 student teams live. I've also participated in <strong class="teal-text">Technocrats 2K26</strong> (<strong class="teal-text">BhoomiTech</strong>) and <strong class="teal-text">Smart India Hackathon 2025</strong> (<strong class="teal-text">Alumni Connect</strong>).
+        </p>
+        <p>
+          Right now I'm focused on strengthening my backend engineering, APIs, and applied ML skills while looking for an internship opportunity.
+        </p>
+
+        <h3 class="interests-title">Currently Exploring</h3>
+        <div class="interests-row">
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Backend APIs
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
+            Applied ML
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+            Hackathons
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            DSA &amp; Problem Solving
+          </span>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section section-border" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="contact-shell reveal">
+        <div class="sand-card contact-card reveal">
           <div class="contact-left">
-            <span class="section-label">Contact</span>
-            <h2>Let's build something great.</h2>
-            <p class="contact-desc">Open to internships and collaborations. Send a quick message or copy my email directly.</p>
+            <h2 class="section-title teal-heading left-align">Get in touch</h2>
+            <p class="card-text">Open to full-stack and AI/ML internships. Send a quick message or reach out directly via email.</p>
 
             <a class="contact-email" href="mailto:pawandarwai59@gmail.com">pawandarwai59@gmail.com</a>
 
-            <div class="contact-actions">
-              <button class="btn btn-sm btn-outline copy-email-btn" type="button" data-email="pawandarwai59@gmail.com">Copy email</button>
-              <a class="btn btn-sm btn-outline" href="https://www.linkedin.com/in/pawan-darwai-02821238a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a class="btn btn-sm btn-outline" href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <div class="contact-btns">
+              <button class="btn-card copy-email-btn" type="button" data-email="pawandarwai59@gmail.com">Copy Email</button>
+              <a class="btn-card" href="https://www.linkedin.com/in/pawan-darwai-02821238a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="btn-card" href="https://github.com/pawandarwai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
 
@@ -338,7 +386,7 @@
             </div>
             <textarea id="message" name="message" rows="4" placeholder="Write a quick message..." aria-label="Message" required></textarea>
             <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-accent form-submit" type="submit" id="form-submit-btn">Send message</button>
+            <button class="btn-pill btn-primary form-submit" type="submit" id="form-submit-btn">Send Message</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -367,6 +415,18 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-modal" hidden>
+    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Quick command menu">
+      <div class="cmd-search-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="cmd-input" type="text" placeholder="Jump to project, section, or action..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+    </div>
+  </div>
 
   <script src="js/projects-data.js"></script>
   <script src="js/main.js"></script>
