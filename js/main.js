@@ -88,11 +88,11 @@
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-          if (d < 140) {
-            const alpha = (isDark ? 0.14 : 0.08) * (1 - d / 140);
+          if (d < 130) {
+            const alpha = (isDark ? 0.07 : 0.05) * (1 - d / 130);
             ctx.strokeStyle = isDark
-              ? `rgba(125, 160, 255, ${alpha})`
-              : `rgba(59, 130, 246, ${alpha})`;
+              ? `rgba(255, 255, 255, ${alpha})`
+              : `rgba(0, 0, 0, ${alpha})`;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -170,38 +170,33 @@
   }
 
   /* --------------------------------------------------------
-     Modern Bespoke SVG Project Artwork
+     Minimal Architectural Project Covers (until real screenshots)
      -------------------------------------------------------- */
-  const artConfig = {
+  const coverConfig = {
     hub: {
-      cls: 'art-hub',
-      accent: 'rgba(91,140,255,.5)',
-      glow: 'rgba(91,140,255,.4)',
-      svg: `<svg viewBox="0 0 120 120" fill="none"><rect x="14" y="20" width="92" height="80" rx="14" stroke="#93C5FD" stroke-width="2.2" fill="rgba(255,255,255,0.06)"/><path d="M14 40h92" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="2"/><circle cx="28" cy="30" r="3" fill="#93C5FD"/><circle cx="39" cy="30" r="3" fill="#C4B5FD"/><circle cx="50" cy="30" r="3" fill="#67E8F9"/><rect x="26" y="54" width="30" height="32" rx="6" fill="rgba(91,140,255,0.35)" stroke="#93C5FD" stroke-width="1.5"/><rect x="64" y="54" width="30" height="12" rx="4" fill="rgba(155,107,255,0.45)"/><rect x="64" y="74" width="30" height="12" rx="4" fill="rgba(34,211,238,0.4)"/></svg>`
+      domain: 'Web Portal',
+      meta: '21 teams · live sync',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>`
     },
     events: {
-      cls: 'art-events',
-      accent: 'rgba(34,211,238,.5)',
-      glow: 'rgba(34,211,238,.36)',
-      svg: `<svg viewBox="0 0 120 120" fill="none"><rect x="18" y="24" width="84" height="74" rx="14" stroke="#67E8F9" stroke-width="2.2" fill="rgba(255,255,255,0.06)"/><path d="M38 14v18M82 14v18M18 44h84" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round"/><circle cx="44" cy="64" r="5" fill="#67E8F9"/><circle cx="62" cy="64" r="5" fill="#93C5FD" fill-opacity="0.7"/><circle cx="80" cy="64" r="5" fill="#34D399"/><rect x="34" y="78" width="52" height="8" rx="4" fill="rgba(103,232,249,0.4)"/></svg>`
+      domain: 'Event Platform',
+      meta: 'Seat locking · API',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`
     },
     erp: {
-      cls: 'art-erp',
-      accent: 'rgba(251,191,36,.48)',
-      glow: 'rgba(245,158,11,.35)',
-      svg: `<svg viewBox="0 0 120 120" fill="none"><rect x="20" y="22" width="80" height="20" rx="8" stroke="#FCD34D" stroke-width="2.2" fill="rgba(251,191,36,0.16)"/><rect x="20" y="50" width="80" height="20" rx="8" stroke="#FDBA74" stroke-width="2.2" fill="rgba(249,115,22,0.14)"/><rect x="20" y="78" width="80" height="20" rx="8" stroke="#FCD34D" stroke-width="2.2" fill="rgba(251,191,36,0.12)"/><circle cx="36" cy="32" r="3.5" fill="#FCD34D"/><circle cx="36" cy="60" r="3.5" fill="#FDBA74"/><circle cx="36" cy="88" r="3.5" fill="#FCD34D"/></svg>`
+      domain: 'Campus ERP',
+      meta: 'Flask · MongoDB · RBAC',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>`
     },
     bhoomi: {
-      cls: 'art-bhoomi',
-      accent: 'rgba(52,211,153,.5)',
-      glow: 'rgba(16,185,129,.38)',
-      svg: `<svg viewBox="0 0 120 120" fill="none"><path d="M60 98c0-36 30-56 36-74-30 2-62 20-62 56 0 9 5 15 12 18" stroke="#6EE7B7" stroke-width="2.4" fill="rgba(52,211,153,0.18)" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 94c14-18 32-34 52-46" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/><rect x="16" y="16" width="88" height="88" rx="22" stroke="#34D399" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="6 6"/></svg>`
+      domain: 'Agri-Tech ML',
+      meta: 'CNN · Leaf scan',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`
     },
     alumni: {
-      cls: 'art-alumni',
-      accent: 'rgba(155,107,255,.52)',
-      glow: 'rgba(155,107,255,.38)',
-      svg: `<svg viewBox="0 0 120 120" fill="none"><path d="M36 42l24 18 24-18M36 78l24-18 24 18" stroke="#C4B5FD" stroke-width="2" stroke-opacity="0.65"/><circle cx="60" cy="60" r="11" fill="rgba(167,139,250,0.35)" stroke="#DDD6FE" stroke-width="2.2"/><circle cx="32" cy="40" r="8" fill="rgba(236,72,153,0.35)" stroke="#FBCFE8" stroke-width="2"/><circle cx="88" cy="40" r="8" fill="rgba(103,232,249,0.3)" stroke="#A5F3FC" stroke-width="2"/><circle cx="32" cy="80" r="8" fill="rgba(91,140,255,0.35)" stroke="#BFDBFE" stroke-width="2"/><circle cx="88" cy="80" r="8" fill="rgba(167,139,250,0.35)" stroke="#DDD6FE" stroke-width="2"/></svg>`
+      domain: 'Mentorship App',
+      meta: 'Python · MongoDB',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
     }
   };
 
@@ -213,19 +208,29 @@
     const filtered = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter));
 
     projectsGrid.innerHTML = filtered
-      .map((p) => {
+      .map((p, idx) => {
         const isFeatured = filter === 'all' && p.featured;
-        const art = artConfig[p.mockType] || artConfig.hub;
+        const c = coverConfig[p.mockType] || coverConfig.hub;
+        const num = String(idx + 1).padStart(2, '0');
         const visual = p.image
           ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)} screenshot" loading="lazy">`
-          : `<div class="art-bg ${art.cls}" aria-hidden="true">${art.svg}</div>`;
+          : `<div class="pro-cover" aria-hidden="true">
+              <div class="pro-cover-top">
+                <span class="pro-index">${num}</span>
+                <span class="pro-icon">${c.icon}</span>
+              </div>
+              <div class="pro-cover-bottom">
+                <span class="pro-domain">${escapeHtml(c.domain)}</span>
+                <span class="pro-meta-mini">${escapeHtml(c.meta)}</span>
+              </div>
+            </div>`;
 
         const chips = p.tech.slice(0, isFeatured ? 4 : 3).map((t) => `<span>${escapeHtml(t)}</span>`).join('');
         const live = p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : '';
         const repo = p.repoUrl ? `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">Code ↗</a>` : '';
 
         return `
-          <article class="project-card${isFeatured ? ' is-featured' : ''}" style="--card-accent-border:${art.accent};--card-glow:${art.glow}">
+          <article class="project-card${isFeatured ? ' is-featured' : ''}">
             <div class="project-visual">${visual}</div>
             <div class="project-body">
               <div class="project-meta">
