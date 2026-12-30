@@ -490,25 +490,21 @@ img {
 .metrics-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: 56px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  gap: 24px;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
 }
 
 .metric-item {
-  background: var(--surface);
-  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .metric-value {
   font-family: var(--font-display);
-  font-size: 1.95rem;
+  font-size: 2rem;
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -516,16 +512,16 @@ img {
 }
 
 .metric-label {
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.45;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 /* ==========================================================
    Sections & Typography
    ========================================================== */
 .section {
-  padding: 84px 0;
+  padding: 100px 0;
 }
 
 .section-alt {
@@ -603,7 +599,7 @@ img {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 28px;
 }
 
 .project-card {
@@ -625,25 +621,20 @@ img {
 .project-card.is-featured {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 0.95fr 1.05fr;
 }
 
 .project-preview {
   position: relative;
-  min-height: 215px;
-  background: var(--bg-alt);
+  min-height: 180px;
   border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
   overflow: hidden;
 }
 
 .project-card.is-featured .project-preview {
   border-bottom: none;
   border-right: 1px solid var(--border);
-  min-height: 300px;
+  min-height: 250px;
 }
 
 .project-preview img {
@@ -654,112 +645,61 @@ img {
   object-fit: cover;
 }
 
-/* Tailored Mini UI Preview Mockups (used until real screenshots are added) */
-.ui-mock {
+/* Minimal, airy gradient cover banners (used until real screenshots are added) */
+.project-cover {
   width: 100%;
-  max-width: 390px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  height: 100%;
+  min-height: inherit;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.cover-label {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.project-card.is-featured .cover-label {
+  font-size: 1.8rem;
+}
+
+.cover-sub {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
-.ui-mock-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-alt);
+.cover-blue {
+  background: radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.28), transparent 60%), var(--bg-alt);
 }
-
-.ui-dots {
-  display: inline-flex;
-  gap: 5px;
+.cover-teal {
+  background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.25), transparent 60%), var(--bg-alt);
 }
-.ui-dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--border-strong);
+.cover-amber {
+  background: radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.24), transparent 60%), var(--bg-alt);
 }
-
-.ui-mock-body {
-  padding: 12px;
-  display: grid;
-  gap: 8px;
+.cover-green {
+  background: radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.25), transparent 60%), var(--bg-alt);
 }
-
-.mock-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 7px 10px;
-  border-radius: 7px;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-}
-
-.mock-row strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.mock-badge {
-  padding: 2px 7px;
-  border-radius: var(--radius-pill);
-  font-size: 10px;
-  font-weight: 600;
-}
-.mock-badge.green { background: var(--emerald-soft); color: var(--emerald); }
-.mock-badge.blue { background: var(--accent-soft); color: var(--accent-text); }
-.mock-badge.amber { background: var(--amber-soft); color: var(--amber); }
-
-.mock-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.mock-stat {
-  padding: 8px;
-  border-radius: 7px;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-}
-.mock-stat b {
-  display: block;
-  font-size: 14px;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-
-.mock-progress {
-  height: 6px;
-  border-radius: 99px;
-  background: var(--border);
-  overflow: hidden;
-  margin-top: 4px;
-}
-.mock-progress span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  border-radius: 99px;
+.cover-violet {
+  background: radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.25), transparent 60%), var(--bg-alt);
 }
 
 .project-content {
-  padding: 24px 26px 26px;
+  padding: 26px 28px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .project-card.is-featured .project-content {
-  padding: 30px 32px;
+  padding: 34px 36px;
   justify-content: center;
 }
 
@@ -794,50 +734,27 @@ img {
 
 .project-content h3 {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
 .project-card.is-featured .project-content h3 {
-  font-size: 1.7rem;
+  font-size: 1.65rem;
 }
 
 .project-summary {
-  font-size: 14.8px;
+  font-size: 14.5px;
   color: var(--text-secondary);
   line-height: 1.6;
-}
-
-.project-impact {
-  list-style: none;
-  display: grid;
-  gap: 6px;
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin: 2px 0;
-}
-.project-impact li {
-  position: relative;
-  padding-left: 16px;
-}
-.project-impact li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .chip-row span {
@@ -852,11 +769,31 @@ img {
 
 .project-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 14px;
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 12px;
+}
+
+.project-actions .text-link {
+  margin-top: 0;
+}
+
+.project-ext-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.card-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.16s var(--ease);
+}
+.card-link:hover {
+  color: var(--text);
 }
 
 /* ==========================================================
@@ -1378,10 +1315,7 @@ img {
 
   .metrics-strip {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .metric-item {
-    padding: 18px 16px;
+    gap: 20px;
   }
 
   .hero-cta .btn {

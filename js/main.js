@@ -92,86 +92,22 @@
   });
 
   /* --------------------------------------------------------
-     Project Preview Mockups (used when no screenshot image)
+     Minimal Clean Cover Banners (used until real screenshots)
      -------------------------------------------------------- */
-  function buildMockPreview(type) {
-    const mocks = {
-      hub: `
-        <div class="ui-mock" aria-hidden="true">
-          <div class="ui-mock-bar">
-            <span class="ui-dots"><span></span><span></span><span></span></span>
-            <span>aiml-project-hub</span>
-          </div>
-          <div class="ui-mock-body">
-            <div class="mock-stats">
-              <div class="mock-stat"><b>21</b>Teams</div>
-              <div class="mock-stat"><b>3</b>Phases</div>
-              <div class="mock-stat"><b>Live</b>Sync</div>
-            </div>
-            <div class="mock-row"><strong>Team #04 · Vision ML</strong><span class="mock-badge green">Reviewed</span></div>
-            <div class="mock-row"><strong>Team #11 · NLP Chat</strong><span class="mock-badge blue">Phase 2</span></div>
-            <div class="mock-row"><strong>Team #18 · FinTech</strong><span class="mock-badge amber">Pending</span></div>
-          </div>
-        </div>`,
-      events: `
-        <div class="ui-mock" aria-hidden="true">
-          <div class="ui-mock-bar">
-            <span class="ui-dots"><span></span><span></span><span></span></span>
-            <span>sistec-event-hub</span>
-          </div>
-          <div class="ui-mock-body">
-            <div class="mock-row"><strong>AI Workshop 2026</strong><span class="mock-badge green">12 seats</span></div>
-            <div class="mock-row"><strong>Code Sprint</strong><span class="mock-badge amber">Locking</span></div>
-            <div class="mock-stat">
-              <b>Server-side Check</b>
-              <span>Duplicate &amp; deadline safe</span>
-            </div>
-          </div>
-        </div>`,
-      erp: `
-        <div class="ui-mock" aria-hidden="true">
-          <div class="ui-mock-bar">
-            <span class="ui-dots"><span></span><span></span><span></span></span>
-            <span>college-erp · rbac</span>
-          </div>
-          <div class="ui-mock-body">
-            <div class="mock-row"><strong>Admin Panel</strong><span class="mock-badge blue">Full Access</span></div>
-            <div class="mock-row"><strong>Faculty View</strong><span class="mock-badge green">Attendance</span></div>
-            <div class="mock-row"><strong>Student Portal</strong><span class="mock-badge amber">Read-only</span></div>
-          </div>
-        </div>`,
-      bhoomi: `
-        <div class="ui-mock" aria-hidden="true">
-          <div class="ui-mock-bar">
-            <span class="ui-dots"><span></span><span></span><span></span></span>
-            <span>bhoomitech · cnn</span>
-          </div>
-          <div class="ui-mock-body">
-            <div class="mock-stat">
-              <b>Leaf Scan Complete</b>
-              <span>Model: CNN Image Classifier</span>
-              <div class="mock-progress"><span style="width:92%"></span></div>
-            </div>
-            <div class="mock-row"><strong>Recommendation</strong><span class="mock-badge green">Ready</span></div>
-          </div>
-        </div>`,
-      alumni: `
-        <div class="ui-mock" aria-hidden="true">
-          <div class="ui-mock-bar">
-            <span class="ui-dots"><span></span><span></span><span></span></span>
-            <span>alumni-connect</span>
-          </div>
-          <div class="ui-mock-body">
-            <div class="mock-row"><strong>Mentor Match</strong><span class="mock-badge blue">Python</span></div>
-            <div class="mock-row"><strong>Alumni Profile</strong><span class="mock-badge green">Verified</span></div>
-            <div class="mock-stat">
-              <b>MongoDB Schema</b>
-              <span>Domain &amp; skill matching</span>
-            </div>
-          </div>
-        </div>`
+  function buildCoverBanner(project) {
+    const covers = {
+      hub: { cls: 'cover-blue', label: 'Project Portal', sub: '21 teams · live sync' },
+      events: { cls: 'cover-teal', label: 'Campus Events', sub: 'Seat locking · Apps Script' },
+      erp: { cls: 'cover-amber', label: 'College ERP', sub: 'Flask · MongoDB · RBAC' },
+      bhoomi: { cls: 'cover-green', label: 'Agri-Tech AI', sub: 'CNN leaf disease detection' },
+      alumni: { cls: 'cover-violet', label: 'Mentorship', sub: 'Python · MongoDB' }
     };
-    return mocks[type] || mocks.hub;
+    const c = covers[project.mockType] || covers.hub;
+    return `
+      <div class="project-cover ${c.cls}" aria-hidden="true">
+        <span class="cover-label">${escapeHtml(c.label)}</span>
+        <span class="cover-sub">${escapeHtml(c.sub)}</span>
+      </div>`;
   }
 
   function escapeHtml(str) {
@@ -198,23 +134,18 @@
         const isFeatured = filter === 'all' && p.featured;
         const preview = p.image
           ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)} screenshot" loading="lazy">`
-          : buildMockPreview(p.mockType);
-
-        const impactList =
-          isFeatured && p.impact.length
-            ? `<ul class="project-impact">${p.impact.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
-            : '';
+          : buildCoverBanner(p);
 
         const chips = p.tech
-          .slice(0, isFeatured ? 6 : 4)
+          .slice(0, 3)
           .map((t) => `<span>${escapeHtml(t)}</span>`)
           .join('');
 
         const liveLink = p.liveUrl
-          ? `<a class="btn btn-sm btn-primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>`
+          ? `<a class="card-link" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Live ↗</a>`
           : '';
         const repoLink = p.repoUrl
-          ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">Code ↗</a>`
+          ? `<a class="card-link" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">Code ↗</a>`
           : '';
 
         return `
@@ -227,12 +158,13 @@
               </div>
               <h3>${escapeHtml(p.title)}</h3>
               <p class="project-summary">${escapeHtml(p.summary)}</p>
-              ${impactList}
               <div class="chip-row">${chips}</div>
               <div class="project-actions">
-                <button class="btn btn-sm btn-secondary open-case-btn" type="button" data-project-id="${escapeHtml(p.id)}">Case Study</button>
-                ${liveLink}
-                ${repoLink}
+                <button class="text-link open-case-btn" type="button" data-project-id="${escapeHtml(p.id)}">Details →</button>
+                <div class="project-ext-links">
+                  ${liveLink}
+                  ${repoLink}
+                </div>
               </div>
             </div>
           </article>`;
