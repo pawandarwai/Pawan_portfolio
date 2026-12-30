@@ -4,10 +4,46 @@
  */
 window.PROJECTS_DATA = [
   {
+    id: 'sistec-event-hub',
+    title: 'SISTec Event Hub',
+    categories: ['fullstack'],
+    featured: true,
+    status: 'Live',
+    statusType: 'live',
+    date: '2026',
+    role: 'Solo Builder · Full-Stack & Serverless',
+    summary:
+      'A zero-cost campus event discovery and registration portal built on GitHub Pages, Google Apps Script, and Google Sheets — with solo & team registrations, digital passes, certificates, and a full admin dashboard.',
+    impact: [
+      'Dynamic event & hackathon landing pages with rules, timeline, prizes, FAQs, rulebook PDF, and post-registration WhatsApp invites.',
+      'Passphrase-protected admin portal with browser-side WebP poster compression, Google Drive uploads, registrations viewer, and CSV export.',
+      'Server-side concurrency protection via LockService, duplicate enrollment/email blocking, seat limits, deadline enforcement, and formula-injection sanitization.'
+    ],
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Google Apps Script', 'Google Sheets', 'GitHub Pages'],
+    liveUrl: 'https://pawandarwai.github.io/sistec_event_hub/',
+    repoUrl: 'https://github.com/pawandarwai/sistec_event_hub',
+    image: '',
+    mockType: 'events',
+    caseStudy: {
+      problem:
+        'Campus event registrations run through basic forms often break down with duplicate entries, overbooked seats during peak traffic, cropped posters, and messy manual tracking across multiple sheets.',
+      solution:
+        'Built a complete, zero-cost multi-page portal (listing, event landing page, admin dashboard, pass, and certificate pages) powered by Google Apps Script and Google Sheets — with instant localStorage caching and background data refresh.',
+      highlights: [
+        'Solo & dynamic team registration flows (normal events stay short; hackathons unlock team name and member fields automatically).',
+        'Server-side LockService prevents race conditions, enforcing seat capacity, deadlines, duplicate blocking, and honeypot spam protection.',
+        'Passphrase-protected admin dashboard handles event CRUD, WebP poster compression + Drive uploads, announcements, and CSV exports without exposing student data publicly.',
+        'Zero-crop poster framing using ambient blurred backgrounds so portrait, square, and landscape posters all look sharp.'
+      ],
+      outcome:
+        'Completed end-to-end with public portal, event pages, admin dashboard, pass & certificate views, and zero hosting cost.'
+    }
+  },
+  {
     id: 'aiml-project-hub',
     title: 'AIML Project Hub',
     categories: ['fullstack'],
-    featured: true,
+    featured: false,
     status: 'Live',
     statusType: 'live',
     date: '2026',
@@ -36,40 +72,6 @@ window.PROJECTS_DATA = [
       ],
       outcome:
         'Actively used to organize 21 student teams with zero hosting cost and instant content updates.'
-    }
-  },
-  {
-    id: 'sistec-event-hub',
-    title: 'SISTec Event Hub',
-    categories: ['fullstack'],
-    featured: false,
-    status: 'In Development',
-    statusType: 'wip',
-    date: '2026',
-    role: 'Full-Stack Developer',
-    summary:
-      'A campus events discovery and registration portal with server-side seat limits, deadlines, duplicate prevention, and concurrency locking.',
-    impact: [
-      'Server-side validation prevents duplicate sign-ups and enforces deadlines reliably.',
-      'Implements locking logic so two simultaneous requests cannot overbook the final seat.'
-    ],
-    tech: ['JavaScript', 'Google Apps Script', 'Google Sheets'],
-    liveUrl: '',
-    repoUrl: '',
-    image: '',
-    mockType: 'events',
-    caseStudy: {
-      problem:
-        'Campus event registrations via basic forms often suffer from duplicate entries, missed deadlines, and seat overbooking when many students submit at once.',
-      solution:
-        'Built an event portal backed by Apps Script with server-side checks and LockService concurrency control to guarantee accurate seat counts.',
-      highlights: [
-        'Single-page browsing and direct registration flow with instant status feedback.',
-        'Atomic seat locking prevents race conditions during peak registration traffic.',
-        'Duplicate entry checks run server-side rather than relying only on browser validation.'
-      ],
-      outcome:
-        'Currently in active development ahead of campus rollout.'
     }
   },
   {

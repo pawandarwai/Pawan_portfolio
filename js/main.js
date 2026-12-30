@@ -88,9 +88,9 @@
       const rightPanel = featured.image
         ? `<div class="spotlight-img"><img src="${escapeHtml(featured.image)}" alt="${escapeHtml(featured.title)} screenshot" loading="lazy"></div>`
         : `<div class="spotlight-facts">
-            <div><strong>21 Teams</strong><span>Tracked across 3 evaluation phases</span></div>
-            <div><strong>Serverless</strong><span>Google Sheets + Apps Script API</span></div>
-            <div><strong>One-Click Sync</strong><span>GitHub REST admin + PDF/CSV export</span></div>
+            <div><strong>Solo &amp; Team</strong><span>Dynamic event &amp; hackathon registration</span></div>
+            <div><strong>LockService</strong><span>Duplicate blocking &amp; safe seat limits</span></div>
+            <div><strong>Admin Portal</strong><span>WebP uploads, passes, certificates &amp; CSV</span></div>
           </div>`;
 
       featuredSlot.innerHTML = `
