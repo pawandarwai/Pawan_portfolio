@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio Admin — Pawan Darwai</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FDFDF3; --surface: #F0EFE7; --border: #DDDBD0;
+      --accent: #1A6A62; --accent-hover: #14554E; --accent-soft: rgba(26, 106, 98, 0.1);
+      --danger: #B91C1C; --danger-soft: rgba(185, 28, 28, 0.08);
+      --text: #1F2323; --text-2: #525859;
+      --radius: 14px; --radius-sm: 8px;
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 64px; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(253,253,243,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--accent); text-decoration: none; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 20px 0; display: grid; gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card h2 { font-family: var(--font-display); font-size: 1.18rem; color: var(--accent); margin-bottom: 6px; }
+    .hint { font-size: 13.5px; color: var(--text-2); margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .field { display: grid; gap: 5px; min-width: 0; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+    .field input, .field select, .field textarea {
+      width: 100%; min-width: 0; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 14px;
+    }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-danger { color: var(--danger); border-color: rgba(185,28,28,.25); background: var(--danger-soft); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    .upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .upload-row input[type="text"] { flex: 1; min-width: 180px; }
+    .file-btn { position: relative; overflow: hidden; }
+    .file-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .status { font-size: 13.5px; font-weight: 500; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); color: var(--text-2); margin-top: 14px; }
+    .status.ok { color: var(--accent); border-color: rgba(26,106,98,.35); background: var(--accent-soft); }
+    .status.err { color: var(--danger); border-color: rgba(185,28,28,.3); background: var(--danger-soft); }
+    .status[hidden] { display: none; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab-pane[hidden] { display: none; }
+    .item-list { display: grid; gap: 12px; }
+    .item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+    .item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .item-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 8px; }
+    .item-fields { display: grid; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .item-fields[hidden] { display: none; }
+    .checks { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding-top: 4px; }
+    .checks label { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; }
+    .checks input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+    .publish-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .publish-bar input { flex: 1; min-width: 220px; }
+    .empty-msg { font-size: 14px; color: var(--text-2); padding: 18px; text-align: center; background: var(--bg); border: 1px dashed var(--border); border-radius: 12px; }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Pawan · Admin</a>
+      <div class="top-actions">
+        <a class="btn btn-sm" href="index.html" target="_blank" rel="noopener">View Site ↗</a>
+        <button class="btn btn-sm" id="btn-backup" type="button">Download Backup</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Connect GitHub</h2>
+      <p class="hint">Shortcut: tap <strong>Pawan Darwai</strong> in the portfolio footer <strong>3 times</strong> to open this page. Your token stays only in this browser's <code>localStorage</code>. Deleting <code>admin.html</code> leaves the live site intact.</p>
+      <div class="grid-3">
+        <div class="field"><label for="gh-owner">Owner</label><input id="gh-owner" value="pawandarwai"></div>
+        <div class="field"><label for="gh-repo">Repository</label><input id="gh-repo" value="Pawan_portfolio"></div>
+        <div class="field"><label for="gh-branch">Branch</label><input id="gh-branch" value="main"></div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label for="gh-token">Fine-Grained GitHub Token (Contents: Read &amp; Write)</label>
+        <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off">
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="btn-load" type="button">Load from GitHub</button>
+        <button class="btn" id="btn-load-local" type="button">Reset to Local Files</button>
+        <button class="btn btn-danger" id="btn-clear-token" type="button">Clear Token</button>
+      </div>
+      <div id="status-box" class="status" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Edit Portfolio Content</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" type="button" data-tab="hero">1. Hero</button>
+        <button class="tab" type="button" data-tab="experience">2. Experience</button>
+        <button class="tab" type="button" data-tab="projects">3. Projects</button>
+        <button class="tab" type="button" data-tab="hackathons">4. Hackathons</button>
+        <button class="tab" type="button" data-tab="skills">5. Skills</button>
+        <button class="tab" type="button" data-tab="certs">6. Certifications</button>
+        <button class="tab" type="button" data-tab="education">7. Education</button>
+        <button class="tab" type="button" data-tab="about">8. About</button>
+        <button class="tab" type="button" data-tab="contact">9. Contact</button>
+      </div>
+
+      <!-- 1. Hero -->
+      <div class="tab-pane" id="pane-hero">
+        <div class="item">
+          <div class="grid-2">
+            <div class="field"><label>Name</label><input id="cfg-hero-name"></div>
+            <div class="field"><label>Avatar Image Path</label><input id="cfg-hero-avatar"></div>
+          </div>
+          <div class="field"><label>Hero Bio (supports &lt;a&gt; &amp; &lt;span class="teal-text"&gt;)</label><textarea id="cfg-hero-bio"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Hero Subtitle</label><input id="cfg-hero-sub"></div>
+            <div class="field"><label>Resume PDF Path</label><input id="cfg-hero-resume"></div>
+          </div>
+          <div class="field"><label>Hero Badges (comma separated)</label><input id="cfg-hero-badges"></div>
+        </div>
+      </div>
+
+      <!-- 2. Experience / Internships -->
+      <div class="tab-pane" id="pane-experience" hidden>
+        <p class="hint">Automatically appears right below the Hero section (with an <strong>Experience</strong> nav link) once you add your first internship or role.</p>
+        <div class="row-actions" style="margin-top:0;margin-bottom:14px;">
+          <button class="btn btn-sm btn-primary" id="btn-add-exp" type="button">+ Add Internship / Role</button>
+        </div>
+        <div id="exp-list" class="item-list"></div>
+      </div>
+
+      <!-- 3. Projects -->
+      <div class="tab-pane" id="pane-projects" hidden>
+        <div class="row-actions" style="margin-top:0;margin-bottom:14px;">
+          <button class="btn btn-sm btn-primary" id="btn-add-proj" type="button">+ Add Project</button>
+        </div>
+        <div id="proj-list" class="item-list"></div>
+      </div>
+
+      <!-- 4. Hackathons -->
+      <div class="tab-pane" id="pane-hackathons" hidden>
+        <div class="row-actions" style="margin-top:0;margin-bottom:14px;">
+          <button class="btn btn-sm btn-primary" id="btn-add-hack" type="button">+ Add Hackathon</button>
+        </div>
+        <div id="hack-list" class="item-list"></div>
+      </div>
+
+      <!-- 5. Skills -->
+      <div class="tab-pane" id="pane-skills" hidden>
+        <div class="row-actions" style="margin-top:0;margin-bottom:14px;">
+          <button class="btn btn-sm btn-primary" id="btn-add-skill" type="button">+ Add Skill Category</button>
+        </div>
+        <div id="skill-list" class="item-list"></div>
+      </div>
+
+      <!-- 6. Certifications -->
+      <div class="tab-pane" id="pane-certs" hidden>
+        <p class="hint">Automatically appears between <strong>Skills</strong> and <strong>Education</strong> (with a <strong>Certifications</strong> nav link) once you add your first certificate. You can upload an image/PDF directly to GitHub!</p>
+        <div class="row-actions" style="margin-top:0;margin-bottom:14px;">
+          <button class="btn btn-sm btn-primary" id="btn-add-cert" type="button">+ Add Certification</button>
+        </div>
+        <div id="cert-list" class="item-list"></div>
+      </div>
+
+      <!-- 7. Education -->
+      <div class="tab-pane" id="pane-education" hidden>
+        <div class="item">
+          <div class="grid-2">
+            <div class="field"><label>College Name</label><input id="cfg-edu-college"></div>
+            <div class="field"><label>Degree</label><input id="cfg-edu-degree"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Duration</label><input id="cfg-edu-duration"></div>
+            <div class="field"><label>CGPA</label><input id="cfg-edu-cgpa"></div>
+          </div>
+          <div class="field"><label>School Education Marks (one per line)</label><textarea id="cfg-edu-marks"></textarea></div>
+          <div class="field"><label>Relevant Coursework (one per line)</label><textarea id="cfg-edu-cw"></textarea></div>
+        </div>
+      </div>
+
+      <!-- 8. About -->
+      <div class="tab-pane" id="pane-about" hidden>
+        <div class="item">
+          <div class="field"><label>About Me Paragraphs (separate with blank line)</label><textarea id="cfg-about-p" style="min-height:150px;"></textarea></div>
+        </div>
+      </div>
+
+      <!-- 9. Contact & Footer -->
+      <div class="tab-pane" id="pane-contact" hidden>
+        <div class="item">
+          <div class="field"><label>Contact Note</label><textarea id="cfg-c-note"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Email</label><input id="cfg-c-email"></div>
+            <div class="field"><label>Formspree URL</label><input id="cfg-c-formspree"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>LinkedIn URL</label><input id="cfg-c-linkedin"></div>
+            <div class="field"><label>GitHub URL</label><input id="cfg-c-github"></div>
+          </div>
+          <div class="field"><label>Footer Right Text</label><input id="cfg-c-footer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Publish to GitHub</h2>
+      <p class="hint">Commits <code>js/projects-data.js</code> and <code>js/site-config.js</code> directly to your repo. GitHub Pages refreshes in ~1 minute.</p>
+      <div class="publish-bar field">
+        <input id="commit-msg" type="text" value="Update portfolio content via admin panel">
+        <button class="btn btn-primary" id="btn-publish" type="button">Publish All Changes</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const PROJ_PATH = 'js/projects-data.js';
+      const CFG_PATH = 'js/site-config.js';
+      const LS_TOKEN = 'pd-admin-token';
+
+      const ownerEl = document.getElementById('gh-owner');
+      const repoEl = document.getElementById('gh-repo');
+      const branchEl = document.getElementById('gh-branch');
+      const tokenEl = document.getElementById('gh-token');
+      const statusEl = document.getElementById('status-box');
+
+      let projects = Array.isArray(window.PROJECTS_DATA) ? structuredClone(window.PROJECTS_DATA) : [];
+      let cfg = window.SITE_CONFIG ? structuredClone(window.SITE_CONFIG) : { hero: {}, experience: [], hackathons: [], skills: [], certifications: [], education: {}, about: { paragraphs: [] }, contact: {} };
+      if (!Array.isArray(cfg.experience)) cfg.experience = [];
+      if (!Array.isArray(cfg.certifications)) cfg.certifications = [];
+      let shas = { proj: null, cfg: null };
+      let openProj = -1;
+
+      try {
+        const t = localStorage.getItem(LS_TOKEN);
+        if (t) tokenEl.value = t;
+      } catch (e) {}
+
+      const setStatus = (msg, type = '') => {
+        statusEl.textContent = msg;
+        statusEl.className = 'status' + (type ? ' ' + type : '');
+        statusEl.hidden = false;
+      };
+      const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const b64ToUtf8 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')), c => c.charCodeAt(0)));
+      const utf8ToB64 = (s) => { let bin=''; for (const b of new TextEncoder().encode(s)) bin += String.fromCharCode(b); return btoa(bin); };
+      const parseAssign = (src, key) => new Function('const window={};\n' + src + '\nreturn window.' + key + ';')();
+      const buildProjJs = () => '/**\n * Centralized project & hackathon data for Pawan Darwai\'s portfolio.\n */\nwindow.PROJECTS_DATA = ' + JSON.stringify(projects, null, 2) + ';\n';
+      const buildCfgJs = () => '/**\n * Centralized editable content for Pawan Darwai\'s portfolio.\n */\nwindow.SITE_CONFIG = ' + JSON.stringify(cfg, null, 2) + ';\n';
+
+      // Upload a local image or PDF straight to assets/certificates/ via GitHub API
+      async function uploadAssetFile(file, folder = 'assets/certificates') {
+        const owner = ownerEl.value.trim(), repo = repoEl.value.trim(), branch = branchEl.value.trim() || 'main', token = tokenEl.value.trim();
+        if (!token) throw new Error('Enter your GitHub Token first to upload files.');
+        try { localStorage.setItem(LS_TOKEN, token); } catch (e) {}
+        const safeName = Date.now() + '-' + file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
+        const path = `${folder}/${safeName}`;
+        const base64 = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result).split(',')[1]);
+          r.onerror = () => reject(new Error('Could not read file.'));
+          r.readAsDataURL(file);
+        });
+        const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({ message: `Upload ${safeName}`, branch, content: base64 })
+        });
+        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || ('HTTP ' + res.status));
+        return path;
+      }
+
+      // Tabs
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.toggle('is-active', t === tab));
+          document.querySelectorAll('.tab-pane').forEach(p => p.hidden = p.id !== 'pane-' + tab.dataset.tab);
+        });
+      });
+
+      function renderExperience() {
+        const el = document.getElementById('exp-list');
+        if (!cfg.experience.length) {
+          el.innerHTML = '<div class="empty-msg">No internships or roles added yet. Click <strong>+ Add Internship / Role</strong> to show the Experience section on your portfolio.</div>';
+          return;
+        }
+        el.innerHTML = cfg.experience.map((ex, i) => `
+          <div class="item" data-ei="${i}">
+            <div class="item-head">
+              <div><span class="item-title">${esc(ex.role || 'Role')}</span>${ex.company ? `<span class="pill">${esc(ex.company)}</span>` : ''}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" type="button" data-ea="up" ${i===0?'disabled':''}>↑</button>
+                <button class="btn btn-sm" type="button" data-ea="down" ${i===cfg.experience.length-1?'disabled':''}>↓</button>
+                <button class="btn btn-sm btn-danger" type="button" data-ea="del">Delete</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>Role / Title</label><input data-ek="role" placeholder="Software Engineering Intern" value="${esc(ex.role)}"></div>
+              <div class="field"><label>Company</label><input data-ek="company" placeholder="Company Name" value="${esc(ex.company)}"></div>
+              <div class="field"><label>Type</label><input data-ek="type" placeholder="Internship" value="${esc(ex.type)}"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Duration</label><input data-ek="duration" placeholder="May 2026 – Jul 2026" value="${esc(ex.duration)}"></div>
+              <div class="field"><label>Location</label><input data-ek="location" placeholder="Remote / Bhopal" value="${esc(ex.location)}"></div>
+            </div>
+            <div class="field"><label>Short Summary</label><textarea data-ek="summary">${esc(ex.summary)}</textarea></div>
+            <div class="field"><label>Key Highlights (one bullet per line)</label><textarea data-elines="highlights">${esc((ex.highlights||[]).join('\n'))}</textarea></div>
+            <div class="field"><label>Tech Used (comma separated)</label><input data-elist="tech" value="${esc((ex.tech||[]).join(', '))}"></div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Company Logo Path (optional)</label>
+                <div class="upload-row">
+                  <input type="text" data-ek="logo" placeholder="assets/images/logo.png" value="${esc(ex.logo)}">
+                  <label class="btn btn-sm file-btn">Upload Logo<input type="file" accept="image/*" data-upload="logo"></label>
+                </div>
+              </div>
+              <div class="field">
+                <label>Offer / Completion Certificate (optional)</label>
+                <div class="upload-row">
+                  <input type="text" data-ek="certificateUrl" placeholder="URL or upload PDF/image" value="${esc(ex.certificateUrl)}">
+                  <label class="btn btn-sm file-btn">Upload File<input type="file" accept="image/*,.pdf" data-upload="certificateUrl"></label>
+                </div>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+
+      function renderCerts() {
+        const el = document.getElementById('cert-list');
+        if (!cfg.certifications.length) {
+          el.innerHTML = '<div class="empty-msg">No certifications added yet. Click <strong>+ Add Certification</strong> to show the Certifications grid on your portfolio.</div>';
+          return;
+        }
+        el.innerHTML = cfg.certifications.map((ct, i) => `
+          <div class="item" data-ci="${i}">
+            <div class="item-head">
+              <div><span class="item-title">${esc(ct.title || 'Certification')}</span>${ct.issuer ? `<span class="pill">${esc(ct.issuer)}</span>` : ''}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" type="button" data-ca="up" ${i===0?'disabled':''}>↑</button>
+                <button class="btn btn-sm" type="button" data-ca="down" ${i===cfg.certifications.length-1?'disabled':''}>↓</button>
+                <button class="btn btn-sm btn-danger" type="button" data-ca="del">Delete</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>Certificate Title</label><input data-ck="title" placeholder="Python for Data Science" value="${esc(ct.title)}"></div>
+              <div class="field"><label>Issuer</label><input data-ck="issuer" placeholder="Coursera / NPTEL / AWS" value="${esc(ct.issuer)}"></div>
+              <div class="field"><label>Date</label><input data-ck="date" placeholder="Mar 2026" value="${esc(ct.date)}"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Certificate Image Preview (optional)</label>
+                <div class="upload-row">
+                  <input type="text" data-ck="image" placeholder="Upload PNG/JPG or leave blank" value="${esc(ct.image)}">
+                  <label class="btn btn-sm file-btn">Upload Image<input type="file" accept="image/*" data-cupload="image"></label>
+                </div>
+              </div>
+              <div class="field">
+                <label>Verify / PDF Link (optional)</label>
+                <div class="upload-row">
+                  <input type="text" data-ck="credentialUrl" placeholder="Verify URL or upload PDF" value="${esc(ct.credentialUrl)}">
+                  <label class="btn btn-sm file-btn">Upload PDF<input type="file" accept="image/*,.pdf" data-cupload="credentialUrl"></label>
+                </div>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+
+      function renderProjects() {
+        const el = document.getElementById('proj-list');
+        el.innerHTML = projects.map((p, i) => {
+          const open = i === openProj;
+          const cats = Array.isArray(p.categories) ? p.categories : [];
+          const cs = p.caseStudy || {};
+          return `
+            <div class="item" data-pi="${i}">
+              <div class="item-head">
+                <div><span class="item-title">${esc(p.title || 'Untitled')}</span><span class="pill">${esc(p.status || 'Draft')}</span></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" type="button" data-pa="up" ${i===0?'disabled':''}>↑</button>
+                  <button class="btn btn-sm" type="button" data-pa="down" ${i===projects.length-1?'disabled':''}>↓</button>
+                  <button class="btn btn-sm btn-primary" type="button" data-pa="toggle">${open?'Done':'Edit'}</button>
+                  <button class="btn btn-sm btn-danger" type="button" data-pa="del">Delete</button>
+                </div>
+              </div>
+              <div class="item-fields" ${open?'':'hidden'}>
+                <div class="grid-3">
+                  <div class="field"><label>Title</label><input data-pk="title" value="${esc(p.title)}"></div>
+                  <div class="field"><label>ID</label><input data-pk="id" value="${esc(p.id)}"></div>
+                  <div class="field"><label>Date</label><input data-pk="date" value="${esc(p.date)}"></div>
+                </div>
+                <div class="grid-3">
+                  <div class="field"><label>Status Label</label><input data-pk="status" value="${esc(p.status)}"></div>
+                  <div class="field"><label>Status Type</label><select data-pk="statusType">
+                    ${['live','wip','shipped','hackathon'].map(v => `<option value="${v}" ${p.statusType===v?'selected':''}>${v}</option>`).join('')}
+                  </select></div>
+                  <div class="field"><label>Role</label><input data-pk="role" value="${esc(p.role)}"></div>
+                </div>
+                <div class="checks">
+                  ${['fullstack','aiml','hackathon'].map(c => `<label><input type="checkbox" data-pcat="${c}" ${cats.includes(c)?'checked':''}> ${c}</label>`).join('')}
+                  <label><input type="checkbox" data-pk="featured" ${p.featured?'checked':''}> featured</label>
+                </div>
+                <div class="field"><label>Summary</label><textarea data-pk="summary">${esc(p.summary)}</textarea></div>
+                <div class="field"><label>Tech Stack (comma separated)</label><input data-plist="tech" value="${esc((p.tech||[]).join(', '))}"></div>
+                <div class="grid-3">
+                  <div class="field"><label>Live URL</label><input data-pk="liveUrl" value="${esc(p.liveUrl)}"></div>
+                  <div class="field"><label>Repo URL</label><input data-pk="repoUrl" value="${esc(p.repoUrl)}"></div>
+                  <div class="field"><label>Screenshot Path</label><input data-pk="image" value="${esc(p.image)}"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Case Study Problem</label><textarea data-pcs="problem">${esc(cs.problem)}</textarea></div>
+                  <div class="field"><label>Case Study Approach</label><textarea data-pcs="solution">${esc(cs.solution)}</textarea></div>
+                </div>
+                <div class="field"><label>Highlights (one per line)</label><textarea data-pcsl="highlights">${esc((cs.highlights||[]).join('\n'))}</textarea></div>
+                <div class="field"><label>Outcome</label><textarea data-pcs="outcome">${esc(cs.outcome)}</textarea></div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderHacks() {
+        const el = document.getElementById('hack-list');
+        el.innerHTML = (cfg.hackathons || []).map((h, i) => `
+          <div class="item" data-hi="${i}">
+            <div class="item-head"><span class="item-title">${esc(h.title || 'Hackathon')}</span><button class="btn btn-sm btn-danger" type="button" data-ha="del">Delete</button></div>
+            <div class="grid-2">
+              <div class="field"><label>Title</label><input data-hk="title" value="${esc(h.title)}"></div>
+              <div class="field"><label>Date</label><input data-hk="date" value="${esc(h.date)}"></div>
+            </div>
+            <div class="field"><label>Description</label><textarea data-hk="description">${esc(h.description)}</textarea></div>
+            <div class="field"><label>My Role</label><input data-hk="role" value="${esc(h.role)}"></div>
+            <div class="grid-2">
+              <div class="field"><label>Tech (comma separated)</label><input data-hlist="tech" value="${esc((h.tech||[]).join(', '))}"></div>
+              <div class="field"><label>Linked Project ID</label><input data-hk="projectId" value="${esc(h.projectId)}"></div>
+            </div>
+          </div>`).join('');
+      }
+
+      function renderSkills() {
+        const el = document.getElementById('skill-list');
+        el.innerHTML = (cfg.skills || []).map((s, i) => `
+          <div class="item" data-si="${i}">
+            <div class="item-head"><span class="item-title">${esc(s.category || 'Category')}</span><button class="btn btn-sm btn-danger" type="button" data-sa="del">Delete</button></div>
+            <div class="grid-2">
+              <div class="field"><label>Category</label><input data-sk="category" value="${esc(s.category)}"></div>
+              <div class="field"><label>Skills (comma separated)</label><input data-slist="items" value="${esc((s.items||[]).join(', '))}"></div>
+            </div>
+          </div>`).join('');
+      }
+
+      function fillSimpleFields() {
+        const h = cfg.hero || {}, ed = cfg.education || {}, ab = cfg.about || {}, c = cfg.contact || {};
+        document.getElementById('cfg-hero-name').value = h.name || '';
+        document.getElementById('cfg-hero-avatar').value = h.avatar || '';
+        document.getElementById('cfg-hero-bio').value = h.bioHtml || '';
+        document.getElementById('cfg-hero-sub').value = h.subtitle || '';
+        document.getElementById('cfg-hero-resume').value = h.resumeUrl || '';
+        document.getElementById('cfg-hero-badges').value = (h.badges || []).join(', ');
+        document.getElementById('cfg-about-p').value = (ab.paragraphs || []).join('\n\n');
+        document.getElementById('cfg-edu-college').value = ed.college || '';
+        document.getElementById('cfg-edu-degree').value = ed.degree || '';
+        document.getElementById('cfg-edu-duration').value = ed.duration || '';
+        document.getElementById('cfg-edu-cgpa').value = ed.cgpa || '';
+        document.getElementById('cfg-edu-marks').value = (ed.schoolMarks || []).join('\n');
+        document.getElementById('cfg-edu-cw').value = (ed.coursework || []).join('\n');
+        document.getElementById('cfg-c-note').value = c.note || '';
+        document.getElementById('cfg-c-email').value = c.email || '';
+        document.getElementById('cfg-c-formspree').value = c.formspreeUrl || '';
+        document.getElementById('cfg-c-linkedin').value = c.linkedin || '';
+        document.getElementById('cfg-c-github').value = c.github || '';
+        document.getElementById('cfg-c-footer').value = c.footerRight || '';
+      }
+
+      function syncSimpleFields() {
+        cfg.hero = {
+          name: document.getElementById('cfg-hero-name').value.trim(),
+          avatar: document.getElementById('cfg-hero-avatar').value.trim(),
+          bioHtml: document.getElementById('cfg-hero-bio').value.trim(),
+          subtitle: document.getElementById('cfg-hero-sub').value.trim(),
+          resumeUrl: document.getElementById('cfg-hero-resume').value.trim(),
+          badges: document.getElementById('cfg-hero-badges').value.split(',').map(s=>s.trim()).filter(Boolean)
+        };
+        cfg.about = { ...(cfg.about || {}), paragraphs: document.getElementById('cfg-about-p').value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean) };
+        cfg.education = {
+          college: document.getElementById('cfg-edu-college').value.trim(),
+          degree: document.getElementById('cfg-edu-degree').value.trim(),
+          duration: document.getElementById('cfg-edu-duration').value.trim(),
+          cgpa: document.getElementById('cfg-edu-cgpa').value.trim(),
+          schoolMarks: document.getElementById('cfg-edu-marks').value.split('\n').map(s=>s.trim()).filter(Boolean),
+          coursework: document.getElementById('cfg-edu-cw').value.split('\n').map(s=>s.trim()).filter(Boolean)
+        };
+        cfg.contact = {
+          note: document.getElementById('cfg-c-note').value.trim(),
+          email: document.getElementById('cfg-c-email').value.trim(),
+          formspreeUrl: document.getElementById('cfg-c-formspree').value.trim(),
+          linkedin: document.getElementById('cfg-c-linkedin').value.trim(),
+          github: document.getElementById('cfg-c-github').value.trim(),
+          footerRight: document.getElementById('cfg-c-footer').value.trim()
+        };
+      }
+
+      // Experience events + file upload
+      document.getElementById('exp-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-ea]'); if (!b) return;
+        const i = Number(b.closest('.item').dataset.ei), a = b.dataset.ea;
+        if (a==='up' && i>0) [cfg.experience[i-1],cfg.experience[i]]=[cfg.experience[i],cfg.experience[i-1]];
+        else if (a==='down' && i<cfg.experience.length-1) [cfg.experience[i+1],cfg.experience[i]]=[cfg.experience[i],cfg.experience[i+1]];
+        else if (a==='del' && confirm('Delete experience entry?')) cfg.experience.splice(i,1);
+        renderExperience();
+      });
+      document.getElementById('exp-list').addEventListener('input', (e) => {
+        const el = e.target, ex = cfg.experience[Number(el.closest('.item')?.dataset.ei)]; if (!ex) return;
+        if (el.dataset.ek) ex[el.dataset.ek] = el.value;
+        else if (el.dataset.elist) ex[el.dataset.elist] = el.value.split(',').map(x=>x.trim()).filter(Boolean);
+        else if (el.dataset.elines) ex[el.dataset.elines] = el.value.split('\n').map(x=>x.trim()).filter(Boolean);
+      });
+      document.getElementById('exp-list').addEventListener('change', async (e) => {
+        const el = e.target; if (!el.dataset.upload || !el.files?.[0]) return;
+        const i = Number(el.closest('.item').dataset.ei), key = el.dataset.upload;
+        setStatus('Uploading file to GitHub...');
+        try {
+          const uploadedPath = await uploadAssetFile(el.files[0], key === 'logo' ? 'assets/images' : 'assets/certificates');
+          cfg.experience[i][key] = uploadedPath;
+          renderExperience();
+          setStatus('Uploaded: ' + uploadedPath + ' — click Publish All Changes to save.', 'ok');
+        } catch (err) { setStatus('Upload failed: ' + err.message, 'err'); }
+      });
+
+      // Certification events + file upload
+      document.getElementById('cert-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-ca]'); if (!b) return;
+        const i = Number(b.closest('.item').dataset.ci), a = b.dataset.ca;
+        if (a==='up' && i>0) [cfg.certifications[i-1],cfg.certifications[i]]=[cfg.certifications[i],cfg.certifications[i-1]];
+        else if (a==='down' && i<cfg.certifications.length-1) [cfg.certifications[i+1],cfg.certifications[i]]=[cfg.certifications[i],cfg.certifications[i+1]];
+        else if (a==='del' && confirm('Delete certification?')) cfg.certifications.splice(i,1);
+        renderCerts();
+      });
+      document.getElementById('cert-list').addEventListener('input', (e) => {
+        const el = e.target, ct = cfg.certifications[Number(el.closest('.item')?.dataset.ci)]; if (!ct) return;
+        if (el.dataset.ck) ct[el.dataset.ck] = el.value;
+      });
+      document.getElementById('cert-list').addEventListener('change', async (e) => {
+        const el = e.target; if (!el.dataset.cupload || !el.files?.[0]) return;
+        const i = Number(el.closest('.item').dataset.ci), key = el.dataset.cupload;
+        setStatus('Uploading certificate to GitHub...');
+        try {
+          const uploadedPath = await uploadAssetFile(el.files[0], 'assets/certificates');
+          cfg.certifications[i][key] = uploadedPath;
+          if (key === 'image' && !cfg.certifications[i].credentialUrl) cfg.certifications[i].credentialUrl = uploadedPath;
+          renderCerts();
+          setStatus('Uploaded: ' + uploadedPath + ' — click Publish All Changes to save.', 'ok');
+        } catch (err) { setStatus('Upload failed: ' + err.message, 'err'); }
+      });
+
+      // Projects, Hackathons, Skills events
+      document.getElementById('proj-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-pa]'); if (!b) return;
+        const i = Number(b.closest('.item').dataset.pi), a = b.dataset.pa;
+        if (a==='toggle') openProj = openProj===i ? -1 : i;
+        else if (a==='up' && i>0) { [projects[i-1],projects[i]]=[projects[i],projects[i-1]]; openProj=i-1; }
+        else if (a==='down' && i<projects.length-1) { [projects[i+1],projects[i]]=[projects[i],projects[i+1]]; openProj=i+1; }
+        else if (a==='del' && confirm('Delete project?')) { projects.splice(i,1); openProj=-1; }
+        renderProjects();
+      });
+      document.getElementById('proj-list').addEventListener('input', (e) => {
+        const el = e.target, item = el.closest('.item'); if (!item) return;
+        const p = projects[Number(item.dataset.pi)]; if (!p.caseStudy) p.caseStudy = {};
+        if (el.dataset.pk) p[el.dataset.pk] = el.type==='checkbox' ? el.checked : el.value;
+        else if (el.dataset.pcat) { const s=new Set(p.categories||[]); el.checked?s.add(el.dataset.pcat):s.delete(el.dataset.pcat); p.categories=[...s]; }
+        else if (el.dataset.plist) p[el.dataset.plist] = el.value.split(',').map(x=>x.trim()).filter(Boolean);
+        else if (el.dataset.pcs) p.caseStudy[el.dataset.pcs] = el.value;
+        else if (el.dataset.pcsl) p.caseStudy[el.dataset.pcsl] = el.value.split('\n').map(x=>x.trim()).filter(Boolean);
+      });
+      document.getElementById('hack-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-ha="del"]'); if (!b) return;
+        cfg.hackathons.splice(Number(b.closest('.item').dataset.hi), 1); renderHacks();
+      });
+      document.getElementById('hack-list').addEventListener('input', (e) => {
+        const el = e.target, h = cfg.hackathons[Number(el.closest('.item').dataset.hi)];
+        if (el.dataset.hk) h[el.dataset.hk] = el.value;
+        else if (el.dataset.hlist) h[el.dataset.hlist] = el.value.split(',').map(x=>x.trim()).filter(Boolean);
+      });
+      document.getElementById('skill-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-sa="del"]'); if (!b) return;
+        cfg.skills.splice(Number(b.closest('.item').dataset.si), 1); renderSkills();
+      });
+      document.getElementById('skill-list').addEventListener('input', (e) => {
+        const el = e.target, s = cfg.skills[Number(el.closest('.item').dataset.si)];
+        if (el.dataset.sk) s[el.dataset.sk] = el.value;
+        else if (el.dataset.slist) s[el.dataset.slist] = el.value.split(',').map(x=>x.trim()).filter(Boolean);
+      });
+
+      document.getElementById('btn-add-exp').addEventListener('click', () => {
+        cfg.experience.unshift({ role: '', company: '', type: 'Internship', duration: '', location: '', summary: '', highlights: [], tech: [], logo: '', certificateUrl: '' });
+        renderExperience();
+      });
+      document.getElementById('btn-add-cert').addEventListener('click', () => {
+        cfg.certifications.unshift({ title: '', issuer: '', date: '', image: '', credentialUrl: '' });
+        renderCerts();
+      });
+      document.getElementById('btn-add-proj').addEventListener('click', () => {
+        projects.unshift({ id:'project-'+Date.now(), title:'New Project', categories:['fullstack'], featured:false, status:'Live', statusType:'live', date:'2027', role:'', summary:'', impact:[], tech:[], liveUrl:'', repoUrl:'', image:'', caseStudy:{problem:'',solution:'',highlights:[],outcome:''} });
+        openProj = 0; renderProjects();
+      });
+      document.getElementById('btn-add-hack').addEventListener('click', () => {
+        cfg.hackathons.unshift({ title:'New Hackathon', date:'2027', description:'', role:'', tech:[], projectId:'' });
+        renderHacks();
+      });
+      document.getElementById('btn-add-skill').addEventListener('click', () => {
+        cfg.skills.push({ category:'New Category', items:[] });
+        renderSkills();
+      });
+
+      document.getElementById('btn-clear-token').addEventListener('click', () => {
+        try { localStorage.removeItem(LS_TOKEN); } catch (e) {}
+        tokenEl.value = ''; setStatus('Token cleared from browser.', 'ok');
+      });
+      document.getElementById('btn-load-local').addEventListener('click', () => {
+        projects = structuredClone(window.PROJECTS_DATA || []);
+        cfg = structuredClone(window.SITE_CONFIG || {});
+        cfg.experience = cfg.experience || []; cfg.certifications = cfg.certifications || [];
+        shas = { proj: null, cfg: null };
+        renderAll(); setStatus('Reset to local files.', 'ok');
+      });
+      document.getElementById('btn-backup').addEventListener('click', () => {
+        syncSimpleFields();
+        [['projects-data.js', buildProjJs()], ['site-config.js', buildCfgJs()]].forEach(([name, body]) => {
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type:'application/javascript'})); a.download = name; a.click();
+        });
+        setStatus('Downloaded both backup JS files.', 'ok');
+      });
+
+      document.getElementById('btn-load').addEventListener('click', async () => {
+        const owner = ownerEl.value.trim(), repo = repoEl.value.trim(), branch = branchEl.value.trim() || 'main', token = tokenEl.value.trim();
+        if (token) try { localStorage.setItem(LS_TOKEN, token); } catch (e) {}
+        const headers = { Accept: 'application/vnd.github+json', ...(token ? { Authorization: 'Bearer ' + token } : {}) };
+        setStatus('Loading from GitHub...');
+        try {
+          const [pRes, cRes] = await Promise.all([
+            fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${PROJ_PATH}?ref=${encodeURIComponent(branch)}`, { headers }),
+            fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CFG_PATH}?ref=${encodeURIComponent(branch)}`, { headers })
+          ]);
+          if (pRes.ok) { const d = await pRes.json(); shas.proj = d.sha; projects = parseAssign(b64ToUtf8(d.content), 'PROJECTS_DATA'); }
+          if (cRes.ok) { const d = await cRes.json(); shas.cfg = d.sha; cfg = parseAssign(b64ToUtf8(d.content), 'SITE_CONFIG'); }
+          cfg.experience = cfg.experience || []; cfg.certifications = cfg.certifications || [];
+          renderAll(); setStatus('Loaded latest files from GitHub (' + branch + ').', 'ok');
+        } catch (err) { setStatus('Load failed: ' + err.message, 'err'); }
+      });
+
+      async function putFile(owner, repo, branch, token, path, content, knownSha, message) {
+        const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+        let sha = knownSha;
+        if (!sha) {
+          const m = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`, { headers });
+          if (m.ok) sha = (await m.json()).sha;
+        }
+        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+          method: 'PUT', headers, body: JSON.stringify({ message, branch, content: utf8ToB64(content), ...(sha ? { sha } : {}) })
+        });
+        if (!r.ok) throw new Error((await r.json().catch(()=>({}))).message || ('HTTP ' + r.status));
+        return (await r.json()).content.sha;
+      }
+
+      document.getElementById('btn-publish').addEventListener('click', async () => {
+        const owner = ownerEl.value.trim(), repo = repoEl.value.trim(), branch = branchEl.value.trim() || 'main', token = tokenEl.value.trim();
+        const msg = document.getElementById('commit-msg').value.trim() || 'Update portfolio content';
+        if (!token) { setStatus('Enter your GitHub Token first.', 'err'); tokenEl.focus(); return; }
+        try { localStorage.setItem(LS_TOKEN, token); } catch (e) {}
+        syncSimpleFields();
+        setStatus('Publishing changes to GitHub...');
+        try {
+          shas.proj = await putFile(owner, repo, branch, token, PROJ_PATH, buildProjJs(), shas.proj, msg + ' (projects)');
+          shas.cfg = await putFile(owner, repo, branch, token, CFG_PATH, buildCfgJs(), shas.cfg, msg + ' (site config)');
+          setStatus('Published! Live site will update in ~1 minute.', 'ok');
+        } catch (err) { setStatus('Publish failed: ' + err.message, 'err'); }
+      });
+
+      function renderAll() { renderExperience(); renderProjects(); renderHacks(); renderSkills(); renderCerts(); fillSimpleFields(); }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

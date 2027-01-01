@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=12">
+  <link rel="stylesheet" href="css/styles.css?v=13">
 
   <script type="application/ld+json">
   {
@@ -61,9 +61,11 @@
       <a href="#top" class="logo" aria-label="Pawan Darwai home">Pawan</a>
 
       <nav class="nav" aria-label="Primary navigation">
+        <a href="#experience" data-nav-sec="experience" hidden>Experience</a>
         <a href="#projects">Projects</a>
         <a href="#hackathons">Hackathons</a>
         <a href="#skills">Skills</a>
+        <a href="#certifications" data-nav-sec="certifications" hidden>Certifications</a>
         <a href="#education">Education</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -105,9 +107,11 @@
 
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="container mobile-menu-inner">
+        <a href="#experience" data-nav-sec="experience" hidden>Experience</a>
         <a href="#projects">Projects</a>
         <a href="#hackathons">Hackathons</a>
         <a href="#skills">Skills</a>
+        <a href="#certifications" data-nav-sec="certifications" hidden>Certifications</a>
         <a href="#education">Education</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -147,6 +151,18 @@
           <a class="btn-pill btn-primary" href="#contact">Get in touch</a>
           <a class="btn-pill btn-secondary" href="assets/Pawan_Darwai_Resume.pdf" download>Resume (PDF)</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Experience / Internships (auto-shown when entries are added in admin.html) -->
+    <section class="section" id="experience" hidden>
+      <div class="container">
+        <div class="section-center reveal">
+          <h2 class="section-title teal-heading">Experience</h2>
+          <p class="section-sub">Internships, practical engineering roles, and hands-on contributions.</p>
+        </div>
+
+        <div class="exp-list reveal" id="experience-list"></div>
       </div>
     </section>
 
@@ -295,6 +311,18 @@
       </div>
     </section>
 
+    <!-- Certifications (auto-shown when entries are added in admin.html) -->
+    <section class="section" id="certifications" hidden>
+      <div class="container">
+        <div class="section-center reveal">
+          <h2 class="section-title teal-heading">Certifications</h2>
+          <p class="section-sub" id="certs-sub">Verified courses, credentials, and hackathon certificates.</p>
+        </div>
+
+        <div class="certs-grid reveal" id="certifications-grid"></div>
+      </div>
+    </section>
+
     <!-- Education (Centered wide sand card) -->
     <section class="section" id="education">
       <div class="container">
@@ -400,7 +428,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="year">2026</span> Pawan Darwai</span>
+      <span>© <span id="year">2026</span> <span id="admin-secret">Pawan Darwai</span></span>
       <span>Bhopal, Madhya Pradesh · SISTec-R</span>
     </div>
   </footer>
@@ -432,7 +460,8 @@
     </div>
   </div>
 
+  <script src="js/site-config.js?v=2"></script>
   <script src="js/projects-data.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
   'use strict';
 
   const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : [];
+  const siteCfg = window.SITE_CONFIG && typeof window.SITE_CONFIG === 'object' ? window.SITE_CONFIG : null;
   const projectsGrid = document.getElementById('projects-grid');
   const filterTabs = document.querySelectorAll('.filter-pill');
   const modalBackdrop = document.getElementById('case-modal');
@@ -73,6 +74,190 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  /* --------------------------------------------------------
+     Optional Hydration from js/site-config.js (for admin.html)
+     -------------------------------------------------------- */
+  if (siteCfg) {
+    const h = siteCfg.hero;
+    if (h) {
+      const nameEl = document.querySelector('.hero-name');
+      if (nameEl && h.name) nameEl.textContent = h.name;
+      const avatarImg = document.querySelector('.avatar img');
+      if (avatarImg && h.avatar) { avatarImg.src = h.avatar; avatarImg.alt = h.name || 'Profile photo'; }
+      const bioEl = document.querySelector('.hero-bio');
+      if (bioEl && h.bioHtml) bioEl.innerHTML = h.bioHtml;
+      const subEl = document.querySelector('.hero-sub');
+      if (subEl && h.subtitle) subEl.textContent = h.subtitle;
+      const badgesEl = document.querySelector('.hero-badges');
+      if (badgesEl && Array.isArray(h.badges)) {
+        badgesEl.innerHTML = h.badges.map((b) => `<span>${escapeHtml(b)}</span>`).join('');
+      }
+      if (h.resumeUrl) {
+        document.querySelectorAll('a[download]').forEach((a) => { a.href = h.resumeUrl; });
+      }
+    }
+
+    if (Array.isArray(siteCfg.experience) && siteCfg.experience.length) {
+      const expSec = document.getElementById('experience');
+      const expList = document.getElementById('experience-list');
+      if (expSec && expList) {
+        expSec.hidden = false;
+        document.querySelectorAll('[data-nav-sec="experience"]').forEach((a) => { a.hidden = false; });
+        expList.innerHTML = siteCfg.experience.map((ex) => {
+          const initial = (ex.company || ex.role || 'E').trim().charAt(0).toUpperCase();
+          const logo = ex.logo
+            ? `<img class="exp-logo" src="${escapeHtml(ex.logo)}" alt="${escapeHtml(ex.company || '')} logo" loading="lazy">`
+            : `<span class="exp-logo-fallback" aria-hidden="true">${escapeHtml(initial)}</span>`;
+          const bullets = Array.isArray(ex.highlights) && ex.highlights.length
+            ? `<ul class="exp-bullets">${ex.highlights.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+            : '';
+          const tags = Array.isArray(ex.tech) && ex.tech.length
+            ? `<div class="inline-tags">${ex.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>`
+            : '';
+          const certBtn = ex.certificateUrl
+            ? `<a class="btn-card" href="${escapeHtml(ex.certificateUrl)}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>`
+            : '';
+          return `
+            <article class="sand-card exp-card">
+              <div class="exp-head">
+                <div class="exp-brand">
+                  ${logo}
+                  <div>
+                    <h3>${escapeHtml(ex.role || '')}</h3>
+                    <p class="exp-company">${escapeHtml(ex.company || '')}${ex.type ? ' · ' + escapeHtml(ex.type) : ''}</p>
+                  </div>
+                </div>
+                <div class="exp-meta">
+                  <strong>${escapeHtml(ex.duration || '')}</strong>
+                  ${ex.location ? `<span>${escapeHtml(ex.location)}</span>` : ''}
+                </div>
+              </div>
+              ${ex.summary ? `<p class="exp-desc">${escapeHtml(ex.summary)}</p>` : ''}
+              ${bullets}
+              ${(tags || certBtn) ? `<div class="exp-footer">${tags}${certBtn}</div>` : ''}
+            </article>`;
+        }).join('');
+      }
+    }
+
+    if (Array.isArray(siteCfg.certifications) && siteCfg.certifications.length) {
+      const certSec = document.getElementById('certifications');
+      const certGrid = document.getElementById('certifications-grid');
+      const certSub = document.getElementById('certs-sub');
+      if (certSec && certGrid) {
+        certSec.hidden = false;
+        document.querySelectorAll('[data-nav-sec="certifications"]').forEach((a) => { a.hidden = false; });
+        if (certSub) {
+          const n = siteCfg.certifications.length;
+          certSub.textContent = `${n} verified ${n === 1 ? 'credential' : 'credentials'} and certificates.`;
+        }
+        const badgeSvg = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+        certGrid.innerHTML = siteCfg.certifications.map((ct) => {
+          const media = ct.image
+            ? `<div class="cert-img-wrap"><img src="${escapeHtml(ct.image)}" alt="${escapeHtml(ct.title || 'Certificate')}" loading="lazy"></div>`
+            : `<div class="cert-badge-icon">${badgeSvg}</div>`;
+          const inner = `
+            ${media}
+            <h3>${escapeHtml(ct.title || '')}</h3>
+            ${ct.issuer ? `<span class="cert-issuer">${escapeHtml(ct.issuer)}</span>` : ''}
+            ${ct.date ? `<span class="cert-date">${escapeHtml(ct.date)}</span>` : ''}
+            ${ct.credentialUrl ? `<span class="cert-verify">View Credential ↗</span>` : ''}`;
+          return ct.credentialUrl
+            ? `<a class="sand-card cert-card" href="${escapeHtml(ct.credentialUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+            : `<article class="sand-card cert-card">${inner}</article>`;
+        }).join('');
+      }
+    }
+
+    if (Array.isArray(siteCfg.skills) && siteCfg.skills.length) {
+      const skillsGrid = document.querySelector('.skills-grid');
+      if (skillsGrid) {
+        const existingIcons = new Map();
+        skillsGrid.querySelectorAll('.skill-item').forEach((span) => {
+          const svg = span.querySelector('svg');
+          const label = span.textContent.trim().toLowerCase();
+          if (svg && label) existingIcons.set(label, svg.outerHTML);
+        });
+        const fallbackIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+        skillsGrid.innerHTML = siteCfg.skills.map((cat) => `
+          <div class="sand-card skill-card">
+            <h3>${escapeHtml(cat.category || '')}</h3>
+            <div class="skill-items">
+              ${(cat.items || []).map((item) => {
+                const icon = existingIcons.get(String(item).trim().toLowerCase()) || fallbackIcon;
+                return `<span class="skill-item">${icon}${escapeHtml(item)}</span>`;
+              }).join('')}
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    if (Array.isArray(siteCfg.hackathons)) {
+      const hackGrid = document.querySelector('.hack-grid');
+      if (hackGrid) {
+        hackGrid.innerHTML = siteCfg.hackathons.map((hk) => `
+          <article class="sand-card hack-card">
+            <div class="hack-head">
+              <h3>${escapeHtml(hk.title)}</h3>
+              <span class="status-amber">${escapeHtml(hk.date)}</span>
+            </div>
+            <p class="card-text">${escapeHtml(hk.description)}</p>
+            <p class="contrib-text"><strong>My Role:</strong> ${escapeHtml(hk.role)}</p>
+            <div class="inline-tags">${(hk.tech || []).map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+            ${hk.projectId ? `<button class="btn-card open-case-btn" type="button" data-project-id="${escapeHtml(hk.projectId)}">View Details</button>` : ''}
+          </article>`).join('');
+      }
+    }
+
+    if (siteCfg.education) {
+      const ed = siteCfg.education;
+      const eduCard = document.querySelector('.edu-card');
+      if (eduCard) {
+        const h3 = eduCard.querySelector('h3');
+        const deg = eduCard.querySelector('.edu-degree');
+        const meta = eduCard.querySelector('.edu-meta');
+        const cgpa = eduCard.querySelector('.edu-cgpa');
+        const marks = eduCard.querySelector('.edu-marks');
+        const cw = eduCard.querySelectorAll('.edu-coursework')[1];
+        if (h3 && ed.college) h3.textContent = ed.college;
+        if (deg && ed.degree) deg.textContent = ed.degree;
+        if (meta && ed.duration) meta.innerHTML = `<strong>Duration:</strong> ${escapeHtml(ed.duration)}`;
+        if (cgpa && ed.cgpa) cgpa.textContent = 'CGPA: ' + ed.cgpa;
+        if (marks && Array.isArray(ed.schoolMarks)) {
+          marks.innerHTML = ed.schoolMarks.map((m) => `<span>${escapeHtml(m)}</span>`).join('');
+        }
+        if (cw && Array.isArray(ed.coursework)) {
+          cw.innerHTML = ed.coursework.map((c) => `<span>${escapeHtml(c)}</span>`).join('');
+        }
+      }
+    }
+
+    if (siteCfg.about && Array.isArray(siteCfg.about.paragraphs)) {
+      const aboutBox = document.querySelector('.about-center');
+      if (aboutBox) {
+        const ps = aboutBox.querySelectorAll(':scope > p');
+        siteCfg.about.paragraphs.forEach((txt, idx) => {
+          if (ps[idx]) ps[idx].textContent = txt;
+        });
+      }
+    }
+
+    if (siteCfg.contact) {
+      const c = siteCfg.contact;
+      const note = document.querySelector('.contact-left .card-text');
+      if (note && c.note) note.textContent = c.note;
+      const mail = document.querySelector('.contact-email');
+      if (mail && c.email) { mail.textContent = c.email; mail.href = 'mailto:' + c.email; }
+      if (c.email) {
+        document.querySelectorAll('.copy-email-btn').forEach((b) => { b.dataset.email = c.email; });
+      }
+      const formEl = document.getElementById('contact-form');
+      if (formEl && c.formspreeUrl) formEl.action = c.formspreeUrl;
+      const footerSpans = document.querySelectorAll('.footer-inner span');
+      if (footerSpans[1] && c.footerRight) footerSpans[1].textContent = c.footerRight;
+    }
   }
 
   const taglines = {
@@ -304,9 +489,11 @@
   let cmdIndex = 0;
 
   const commands = [
+    ...(siteCfg && Array.isArray(siteCfg.experience) && siteCfg.experience.length ? [{ label: 'Go to Experience', hint: 'Section', run: () => { location.hash = '#experience'; } }] : []),
     { label: 'Go to Projects', hint: 'Section', run: () => { location.hash = '#projects'; } },
     { label: 'Go to Hackathons', hint: 'Section', run: () => { location.hash = '#hackathons'; } },
     { label: 'Go to Skills', hint: 'Section', run: () => { location.hash = '#skills'; } },
+    ...(siteCfg && Array.isArray(siteCfg.certifications) && siteCfg.certifications.length ? [{ label: 'Go to Certifications', hint: 'Section', run: () => { location.hash = '#certifications'; } }] : []),
     { label: 'Go to Education', hint: 'Section', run: () => { location.hash = '#education'; } },
     { label: 'Go to About Me', hint: 'Section', run: () => { location.hash = '#about'; } },
     { label: 'Go to Contact', hint: 'Section', run: () => { location.hash = '#contact'; } },
@@ -377,6 +564,23 @@
       closeCmd();
     }
   });
+
+  /* Secret 3-tap trigger on footer name to open admin.html */
+  const adminSecret = document.getElementById('admin-secret');
+  if (adminSecret) {
+    let taps = 0;
+    let tapTimer = null;
+    adminSecret.addEventListener('click', () => {
+      taps += 1;
+      clearTimeout(tapTimer);
+      if (taps >= 3) {
+        taps = 0;
+        window.location.href = 'admin.html';
+        return;
+      }
+      tapTimer = setTimeout(() => { taps = 0; }, 1200);
+    });
+  }
 
   /* Formspree Contact Form */
   const form = document.getElementById('contact-form');
