@@ -580,6 +580,7 @@
     let taps = 0;
     let tapTimer = null;
     adminSecret.addEventListener('click', () => {
+      window.getSelection?.()?.removeAllRanges?.();
       taps += 1;
       clearTimeout(tapTimer);
       if (taps >= 3) {
@@ -589,7 +590,7 @@
         if (adminConfirmCancel) adminConfirmCancel.focus();
         return;
       }
-      tapTimer = setTimeout(() => { taps = 0; }, 1200);
+      tapTimer = setTimeout(() => { taps = 0; }, 1800);
     });
     if (adminConfirmCancel) adminConfirmCancel.addEventListener('click', closeAdminConfirm);
     adminConfirmModal.addEventListener('click', (e) => {
