@@ -16,11 +16,11 @@ window.SITE_CONFIG = {
   },
   "experience": [
     {
-      "role": "",
-      "company": "",
+      "role": "Ml intern ",
+      "company": "Accenture ",
       "type": "Internship",
-      "duration": "",
-      "location": "",
+      "duration": "May ",
+      "location": "Remot",
       "summary": "",
       "highlights": [],
       "tech": [],
