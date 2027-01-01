@@ -104,6 +104,8 @@ img { max-width: 100%; display: block; }
 }
 .skip-link:focus { top: 16px; }
 
+main { width: 100%; max-width: 100%; overflow-x: clip; }
+
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
 
 .teal-text { color: var(--accent); font-weight: 600; }
@@ -602,6 +604,7 @@ img { max-width: 100%; display: block; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
+.gh-stat { min-width: 0; }
 .gh-stat strong {
   display: block;
   font-family: var(--font-display);
@@ -1038,15 +1041,18 @@ img { max-width: 100%; display: block; }
 }
 
 @media (max-width: 740px) {
-  .container { padding: 0 16px; }
+  body { font-size: 15px; }
+  .container { padding: 0 20px; }
   .nav, .nav-resume, .cmd-trigger { display: none; }
   .menu-btn { display: inline-flex; }
-  .hero { padding: 56px 0 60px; }
-  .section { padding: 58px 0; }
-  .projects-grid, .hack-grid, .skills-grid, .form-row, .gh-metrics { grid-template-columns: 1fr; }
-  .edu-card { padding: 28px 20px; }
-  .contact-card { padding: 26px 20px; gap: 28px; }
-  .proj-card, .hack-card, .skill-card { padding: 22px 18px; }
+  .hero { padding: 48px 0 54px; }
+  .hero-name { font-size: clamp(2.15rem, 8vw, 2.8rem); }
+  .section { padding: 52px 0; }
+  .section-title { font-size: clamp(1.65rem, 6vw, 2.1rem); }
+  .projects-grid, .hack-grid, .skills-grid, .form-row, .gh-metrics { grid-template-columns: minmax(0, 1fr); }
+  .edu-card { padding: 26px 20px; }
+  .contact-card { padding: 24px 20px; gap: 24px; }
+  .proj-card, .hack-card, .skill-card { padding: 22px 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
