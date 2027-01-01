@@ -14,7 +14,20 @@ window.SITE_CONFIG = {
       "2 Hackathons"
     ]
   },
-  "experience": [],
+  "experience": [
+    {
+      "role": "",
+      "company": "",
+      "type": "Internship",
+      "duration": "",
+      "location": "",
+      "summary": "",
+      "highlights": [],
+      "tech": [],
+      "logo": "",
+      "certificateUrl": ""
+    }
+  ],
   "hackathons": [
     {
       "title": "Technocrats Innovation Challenge 2K26",
