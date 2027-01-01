@@ -423,6 +423,7 @@ img { max-width: 100%; display: block; }
 
 /* Shared Soft Sand Card */
 .sand-card {
+  max-width: 100%;
   background: var(--surface);
   border: 1.5px solid transparent;
   border-radius: var(--radius-lg);
@@ -447,6 +448,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   flex-direction: column;
   padding: 26px;
+  min-width: 0;
   cursor: pointer;
   animation: cardFadeIn 0.32s var(--ease) both;
 }
@@ -566,6 +568,7 @@ img { max-width: 100%; display: block; }
 
 /* Live GitHub Activity Strip */
 .gh-strip {
+  width: 100%;
   max-width: 780px;
   margin: 28px auto 0;
   padding: 22px 26px;
@@ -591,6 +594,7 @@ img { max-width: 100%; display: block; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
+.gh-stat { min-width: 0; }
 .gh-stat strong {
   display: block;
   font-family: var(--font-display);
@@ -620,13 +624,15 @@ img { max-width: 100%; display: block; }
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .hack-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 6px 14px;
 }
 
 .hack-head h3 {
@@ -634,6 +640,7 @@ img { max-width: 100%; display: block; }
   font-size: 1.32rem;
   font-weight: 700;
   line-height: 1.25;
+  min-width: 0;
 }
 
 .status-amber {
@@ -680,6 +687,7 @@ img { max-width: 100%; display: block; }
 .skill-card {
   padding: 32px 28px;
   text-align: center;
+  min-width: 0;
 }
 
 .skill-card h3 {
@@ -723,6 +731,7 @@ img { max-width: 100%; display: block; }
    Education Wide Card
    ========================================================== */
 .edu-card {
+  width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 40px 36px;
@@ -764,6 +773,10 @@ img { max-width: 100%; display: block; }
   margin-bottom: 12px;
 }
 
+.edu-subhead-spaced {
+  margin-top: 22px;
+}
+
 .edu-coursework {
   display: flex;
   flex-wrap: wrap;
@@ -772,6 +785,10 @@ img { max-width: 100%; display: block; }
   font-size: 14.5px;
   font-weight: 500;
   color: var(--text);
+}
+
+.edu-marks {
+  color: var(--text-2);
 }
 
 /* ==========================================================
@@ -824,32 +841,42 @@ img { max-width: 100%; display: block; }
    Contact Card
    ========================================================== */
 .contact-card {
+  width: 100%;
   padding: 44px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 44px;
   align-items: center;
 }
 
+.contact-left,
+.contact-form {
+  min-width: 0;
+}
+
 .contact-email {
   display: inline-block;
+  max-width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-size: clamp(0.98rem, 4vw, 1.4rem);
   font-weight: 700;
   color: var(--accent);
   margin: 18px 0 18px;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .contact-email:hover { text-decoration: underline; }
 
 .contact-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .contact-form { display: grid; gap: 12px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 
 .contact-form input,
 .contact-form textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -1008,16 +1035,19 @@ img { max-width: 100%; display: block; }
 /* Responsive */
 @media (max-width: 960px) {
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact-card { grid-template-columns: 1fr; padding: 32px 26px; }
+  .contact-card { grid-template-columns: minmax(0, 1fr); padding: 32px 26px; }
 }
 
 @media (max-width: 740px) {
+  .container { padding: 0 20px; }
   .nav, .nav-resume, .cmd-trigger { display: none; }
   .menu-btn { display: inline-flex; }
   .hero { padding: 56px 0 60px; }
   .section { padding: 58px 0; }
-  .projects-grid, .hack-grid, .skills-grid, .form-row, .gh-metrics { grid-template-columns: 1fr; }
-  .edu-card { padding: 30px 22px; }
+  .projects-grid, .hack-grid, .skills-grid, .form-row, .gh-metrics { grid-template-columns: minmax(0, 1fr); }
+  .edu-card { padding: 28px 20px; }
+  .contact-card { padding: 24px 20px; gap: 26px; }
+  .proj-card, .hack-card, .skill-card { padding: 22px 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
