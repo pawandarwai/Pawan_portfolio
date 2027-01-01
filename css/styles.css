@@ -855,12 +855,14 @@ img { max-width: 100%; display: block; }
 
 .contact-email {
   display: inline-block;
+  max-width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-size: clamp(0.98rem, 4vw, 1.4rem);
   font-weight: 700;
   color: var(--accent);
   margin: 18px 0 18px;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .contact-email:hover { text-decoration: underline; }
 
@@ -1036,12 +1038,15 @@ img { max-width: 100%; display: block; }
 }
 
 @media (max-width: 740px) {
+  .container { padding: 0 16px; }
   .nav, .nav-resume, .cmd-trigger { display: none; }
   .menu-btn { display: inline-flex; }
   .hero { padding: 56px 0 60px; }
   .section { padding: 58px 0; }
   .projects-grid, .hack-grid, .skills-grid, .form-row, .gh-metrics { grid-template-columns: 1fr; }
-  .edu-card { padding: 30px 22px; }
+  .edu-card { padding: 28px 20px; }
+  .contact-card { padding: 26px 20px; gap: 28px; }
+  .proj-card, .hack-card, .skill-card { padding: 22px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
