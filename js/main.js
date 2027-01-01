@@ -565,9 +565,18 @@
     }
   });
 
-  /* Secret 3-tap trigger on footer name to open admin.html */
+  /* Secret 3-tap trigger on footer name with confirmation popup */
   const adminSecret = document.getElementById('admin-secret');
-  if (adminSecret) {
+  const adminConfirmModal = document.getElementById('admin-confirm-modal');
+  const adminConfirmCancel = document.getElementById('admin-confirm-cancel');
+
+  function closeAdminConfirm() {
+    if (!adminConfirmModal || adminConfirmModal.hidden) return;
+    adminConfirmModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  if (adminSecret && adminConfirmModal) {
     let taps = 0;
     let tapTimer = null;
     adminSecret.addEventListener('click', () => {
@@ -575,10 +584,19 @@
       clearTimeout(tapTimer);
       if (taps >= 3) {
         taps = 0;
-        window.location.href = 'admin.html';
+        adminConfirmModal.hidden = false;
+        document.body.classList.add('modal-open');
+        if (adminConfirmCancel) adminConfirmCancel.focus();
         return;
       }
       tapTimer = setTimeout(() => { taps = 0; }, 1200);
+    });
+    if (adminConfirmCancel) adminConfirmCancel.addEventListener('click', closeAdminConfirm);
+    adminConfirmModal.addEventListener('click', (e) => {
+      if (e.target === adminConfirmModal) closeAdminConfirm();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAdminConfirm();
     });
   }
 

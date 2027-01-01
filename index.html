@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=14">
 
   <script type="application/ld+json">
   {
@@ -448,6 +448,18 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Admin Access Confirmation Popup -->
+  <div class="modal-backdrop" id="admin-confirm-modal" hidden>
+    <div class="modal-panel admin-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="admin-confirm-title">
+      <h2 id="admin-confirm-title">Open Admin Panel?</h2>
+      <p>This opens the private portfolio editor. Only continue if you are the site owner — a GitHub token is required to publish changes.</p>
+      <div class="admin-confirm-actions">
+        <button class="btn-card" id="admin-confirm-cancel" type="button">Cancel</button>
+        <a class="btn-pill btn-primary admin-confirm-go" href="admin.html">Continue to Admin</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Command Palette (Ctrl+K) -->
   <div class="cmd-backdrop" id="cmd-modal" hidden>
     <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Quick command menu">
@@ -462,6 +474,6 @@
 
   <script src="js/site-config.js?v=2"></script>
   <script src="js/projects-data.js?v=2"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

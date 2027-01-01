@@ -1167,6 +1167,36 @@ img { max-width: 100%; display: block; }
   font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow);
 }
 
+/* Admin Confirmation Popup */
+.admin-confirm-panel {
+  max-width: 420px;
+  padding: 28px;
+  text-align: center;
+}
+.admin-confirm-panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.admin-confirm-panel p {
+  font-size: 14.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+.admin-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.admin-confirm-go {
+  padding: 9px 20px;
+  font-size: 13.5px;
+}
+
 /* Command Palette */
 .cmd-backdrop {
   position: fixed; inset: 0; z-index: 70;
