@@ -77,6 +77,23 @@
     .publish-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .publish-bar input { flex: 1; min-width: 220px; }
     .empty-msg { font-size: 14px; color: var(--text-2); padding: 18px; text-align: center; background: var(--bg); border: 1px dashed var(--border); border-radius: 12px; }
+    details.gh-details { padding: 0; overflow: hidden; }
+    details.gh-details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+    details.gh-details > summary::-webkit-details-marker { display: none; }
+    .gh-summary-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .gh-summary-left h2 { margin-bottom: 0; font-size: 1.08rem; }
+    .gh-chevron { font-size: 14px; color: var(--accent); transition: transform 0.2s; }
+    details.gh-details[open] .gh-chevron { transform: rotate(180deg); }
+    .gh-body { padding: 0 22px 22px; border-top: 1px solid var(--border); padding-top: 16px; }
     @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -92,25 +109,33 @@
   </header>
 
   <main class="wrap">
-    <section class="card">
-      <h2>1. Connect GitHub</h2>
-      <p class="hint">Shortcut: tap <strong>Pawan Darwai</strong> in the portfolio footer <strong>3 times</strong> to open this page. Your token stays only in this browser's <code>localStorage</code>. Deleting <code>admin.html</code> leaves the live site intact.</p>
-      <div class="grid-3">
-        <div class="field"><label for="gh-owner">Owner</label><input id="gh-owner" value="pawandarwai"></div>
-        <div class="field"><label for="gh-repo">Repository</label><input id="gh-repo" value="Pawan_portfolio"></div>
-        <div class="field"><label for="gh-branch">Branch</label><input id="gh-branch" value="main"></div>
+    <details class="card gh-details" id="gh-details">
+      <summary>
+        <div class="gh-summary-left">
+          <h2>GitHub Settings</h2>
+          <span class="pill" id="gh-conn-pill">Not Connected</span>
+        </div>
+        <span class="gh-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="gh-body">
+        <p class="hint">Shortcut: tap <strong>Pawan Darwai</strong> in the portfolio footer <strong>3 times</strong> to open this page. Your token stays only in this browser's <code>localStorage</code>. Deleting <code>admin.html</code> leaves the live site intact.</p>
+        <div class="grid-3">
+          <div class="field"><label for="gh-owner">Owner</label><input id="gh-owner" value="pawandarwai"></div>
+          <div class="field"><label for="gh-repo">Repository</label><input id="gh-repo" value="Pawan_portfolio"></div>
+          <div class="field"><label for="gh-branch">Branch</label><input id="gh-branch" value="main"></div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="gh-token">Fine-Grained GitHub Token (Contents: Read &amp; Write)</label>
+          <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off">
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="btn-load" type="button">Load from GitHub</button>
+          <button class="btn" id="btn-load-local" type="button">Reset to Local Files</button>
+          <button class="btn btn-danger" id="btn-clear-token" type="button">Clear Token</button>
+        </div>
       </div>
-      <div class="field" style="margin-top:12px;">
-        <label for="gh-token">Fine-Grained GitHub Token (Contents: Read &amp; Write)</label>
-        <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off">
-      </div>
-      <div class="row-actions">
-        <button class="btn btn-primary" id="btn-load" type="button">Load from GitHub</button>
-        <button class="btn" id="btn-load-local" type="button">Reset to Local Files</button>
-        <button class="btn btn-danger" id="btn-clear-token" type="button">Clear Token</button>
-      </div>
-      <div id="status-box" class="status" hidden></div>
-    </section>
+    </details>
+    <div id="status-box" class="status" style="margin-top:-6px;" hidden></div>
 
     <section class="card">
       <h2>2. Edit Portfolio Content</h2>
@@ -248,6 +273,13 @@
       const branchEl = document.getElementById('gh-branch');
       const tokenEl = document.getElementById('gh-token');
       const statusEl = document.getElementById('status-box');
+      const connPill = document.getElementById('gh-conn-pill');
+      const ghDetails = document.getElementById('gh-details');
+      const updateConnPill = () => {
+        if (!connPill) return;
+        const has = Boolean(tokenEl.value.trim());
+        connPill.textContent = has ? 'Connected' : 'Not Connected';
+      };
 
       let projects = Array.isArray(window.PROJECTS_DATA) ? structuredClone(window.PROJECTS_DATA) : [];
       let cfg = window.SITE_CONFIG ? structuredClone(window.SITE_CONFIG) : { hero: {}, experience: [], hackathons: [], skills: [], certifications: [], education: {}, about: { paragraphs: [] }, contact: {} };
@@ -260,6 +292,8 @@
         const t = localStorage.getItem(LS_TOKEN);
         if (t) tokenEl.value = t;
       } catch (e) {}
+      updateConnPill();
+      tokenEl.addEventListener('input', updateConnPill);
 
       const setStatus = (msg, type = '') => {
         statusEl.textContent = msg;
@@ -638,7 +672,7 @@
 
       document.getElementById('btn-clear-token').addEventListener('click', () => {
         try { localStorage.removeItem(LS_TOKEN); } catch (e) {}
-        tokenEl.value = ''; setStatus('Token cleared from browser.', 'ok');
+        tokenEl.value = ''; updateConnPill(); setStatus('Token cleared from browser.', 'ok');
       });
       document.getElementById('btn-load-local').addEventListener('click', () => {
         projects = structuredClone(window.PROJECTS_DATA || []);
@@ -689,8 +723,9 @@
       document.getElementById('btn-publish').addEventListener('click', async () => {
         const owner = ownerEl.value.trim(), repo = repoEl.value.trim(), branch = branchEl.value.trim() || 'main', token = tokenEl.value.trim();
         const msg = document.getElementById('commit-msg').value.trim() || 'Update portfolio content';
-        if (!token) { setStatus('Enter your GitHub Token first.', 'err'); tokenEl.focus(); return; }
+        if (!token) { if (ghDetails) ghDetails.open = true; setStatus('Enter your GitHub Token first.', 'err'); tokenEl.focus(); return; }
         try { localStorage.setItem(LS_TOKEN, token); } catch (e) {}
+        updateConnPill();
         syncSimpleFields();
         setStatus('Publishing changes to GitHub...');
         try {
