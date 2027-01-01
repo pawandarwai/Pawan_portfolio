@@ -255,7 +255,7 @@
       }
       const formEl = document.getElementById('contact-form');
       if (formEl && c.formspreeUrl) formEl.action = c.formspreeUrl;
-      const footerSpans = document.querySelectorAll('.footer-inner span');
+      const footerSpans = document.querySelectorAll('.footer-inner > span');
       if (footerSpans[1] && c.footerRight) footerSpans[1].textContent = c.footerRight;
     }
   }
