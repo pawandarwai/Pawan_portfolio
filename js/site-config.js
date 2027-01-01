@@ -14,20 +14,7 @@ window.SITE_CONFIG = {
       "2 Hackathons"
     ]
   },
-  "experience": [
-    {
-      "role": "Ml intern ",
-      "company": "Accenture ",
-      "type": "Internship",
-      "duration": "May ",
-      "location": "Remot",
-      "summary": "",
-      "highlights": [],
-      "tech": [],
-      "logo": "",
-      "certificateUrl": ""
-    }
-  ],
+  "experience": [],
   "hackathons": [
     {
       "title": "Technocrats Innovation Challenge 2K26",
