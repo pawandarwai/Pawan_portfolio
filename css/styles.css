@@ -70,23 +70,17 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  overscroll-behavior-x: none;
 }
 
 body {
   width: 100%;
-  max-width: 100%;
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  overscroll-behavior-x: none;
-  touch-action: pan-y;
+  overflow-x: clip;
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
@@ -111,7 +105,7 @@ img { max-width: 100%; display: block; }
 main {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding-top: 66px;
 }
 
@@ -393,7 +387,7 @@ main {
 /* ==========================================================
    Sections & Headings
    ========================================================== */
-.section { width: 100%; padding: 76px 0; overflow-x: hidden; }
+.section { width: 100%; padding: 76px 0; }
 
 .section-center {
   text-align: center;
@@ -917,7 +911,6 @@ main {
    ========================================================== */
 .footer {
   width: 100%;
-  overflow-x: hidden;
   border-top: 1px solid var(--border);
   padding: 26px 0;
   font-size: 13.5px;
