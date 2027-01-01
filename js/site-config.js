@@ -87,14 +87,22 @@ window.SITE_CONFIG = {
       ]
     }
   ],
-  "certifications": [],
+  "certifications": [
+    {
+      "title": "",
+      "issuer": "",
+      "date": "",
+      "image": "",
+      "credentialUrl": ""
+    }
+  ],
   "education": {
     "college": "Sagar Institute of Science Technology & Research, Bhopal",
     "degree": "B.Tech in Computer Science & Engineering (AI/ML) · RGPV",
     "duration": "2024 – 2028",
-    "cgpa": "7.6 / 10 (current)",
+    "cgpa": "7.8 / 10 (current)",
     "schoolMarks": [
-      "Class XII (MPBSE): 71.6% · 2024",
+      "Class XII (MPBSE): 72.6% · 2024",
       "Class X (MPBSE): 84.6% · 2022"
     ],
     "coursework": [
