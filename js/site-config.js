@@ -87,15 +87,7 @@ window.SITE_CONFIG = {
       ]
     }
   ],
-  "certifications": [
-    {
-      "title": "",
-      "issuer": "",
-      "date": "",
-      "image": "",
-      "credentialUrl": ""
-    }
-  ],
+  "certifications": [],
   "education": {
     "college": "Sagar Institute of Science Technology & Research, Bhopal",
     "degree": "B.Tech in Computer Science & Engineering (AI/ML) · RGPV",
