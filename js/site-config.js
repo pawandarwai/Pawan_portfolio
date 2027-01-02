@@ -94,7 +94,7 @@ window.SITE_CONFIG = {
     "duration": "2024 – 2028",
     "cgpa": "7.8 / 10 (current)",
     "schoolMarks": [
-      "Class XII (MPBSE): 72.6% · 2024",
+      "Class XII (MPBSE): 72.8% · 2024",
       "Class X (MPBSE): 84.6% · 2022"
     ],
     "coursework": [
