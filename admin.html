@@ -697,9 +697,10 @@
         const headers = { Accept: 'application/vnd.github+json', ...(token ? { Authorization: 'Bearer ' + token } : {}) };
         setStatus('Loading from GitHub...');
         try {
+          const t = Date.now();
           const [pRes, cRes] = await Promise.all([
-            fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${PROJ_PATH}?ref=${encodeURIComponent(branch)}`, { headers }),
-            fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CFG_PATH}?ref=${encodeURIComponent(branch)}`, { headers })
+            fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${PROJ_PATH}?ref=${encodeURIComponent(branch)}&t=${t}`, { headers, cache: 'no-store' }),
+            fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${CFG_PATH}?ref=${encodeURIComponent(branch)}&t=${t}`, { headers, cache: 'no-store' })
           ]);
           if (pRes.ok) { const d = await pRes.json(); shas.proj = d.sha; projects = parseAssign(b64ToUtf8(d.content), 'PROJECTS_DATA'); }
           if (cRes.ok) { const d = await cRes.json(); shas.cfg = d.sha; cfg = parseAssign(b64ToUtf8(d.content), 'SITE_CONFIG'); }
@@ -725,10 +726,11 @@
 
       async function putSingleFile(owner, repo, branch, token, path, content, knownSha, message) {
         const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+        // Always fetch the latest file SHA so stale browser cache never causes 409 conflicts
         let sha = knownSha;
-        if (!sha) {
-          const m = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`, { headers });
-          if (m.ok) sha = (await m.json()).sha;
+        const m = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+        if (m.ok) {
+          sha = (await m.json()).sha;
         }
         const out = await ghJson(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
           method: 'PUT', headers, body: JSON.stringify({ message, branch, content: utf8ToB64(content), ...(sha ? { sha } : {}) })
@@ -740,7 +742,7 @@
       async function commitAtomic(owner, repo, branch, token, files, message) {
         const base = `https://api.github.com/repos/${owner}/${repo}`;
         const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
-        const ref = await ghJson(`${base}/git/ref/heads/${encodeURIComponent(branch)}`, { headers });
+        const ref = await ghJson(`${base}/git/ref/heads/${encodeURIComponent(branch)}?t=${Date.now()}`, { headers, cache: 'no-store' });
         const latestCommitSha = ref.object.sha;
         const latestCommit = await ghJson(`${base}/git/commits/${latestCommitSha}`, { headers });
         const treeItems = await Promise.all(files.map(async (f) => {
