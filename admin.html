@@ -679,7 +679,9 @@
         cfg = structuredClone(window.SITE_CONFIG || {});
         cfg.experience = cfg.experience || []; cfg.certifications = cfg.certifications || [];
         shas = { proj: null, cfg: null };
-        renderAll(); setStatus('Reset to local files.', 'ok');
+        renderAll();
+        snapshotOriginals();
+        setStatus('Reset to local files.', 'ok');
       });
       document.getElementById('btn-backup').addEventListener('click', () => {
         syncSimpleFields();
@@ -702,22 +704,61 @@
           if (pRes.ok) { const d = await pRes.json(); shas.proj = d.sha; projects = parseAssign(b64ToUtf8(d.content), 'PROJECTS_DATA'); }
           if (cRes.ok) { const d = await cRes.json(); shas.cfg = d.sha; cfg = parseAssign(b64ToUtf8(d.content), 'SITE_CONFIG'); }
           cfg.experience = cfg.experience || []; cfg.certifications = cfg.certifications || [];
-          renderAll(); setStatus('Loaded latest files from GitHub (' + branch + ').', 'ok');
+          renderAll();
+          snapshotOriginals();
+          setStatus('Loaded latest files from GitHub (' + branch + ').', 'ok');
         } catch (err) { setStatus('Load failed: ' + err.message, 'err'); }
       });
 
-      async function putFile(owner, repo, branch, token, path, content, knownSha, message) {
+      let originals = { proj: '', cfg: '' };
+      function snapshotOriginals() {
+        syncSimpleFields();
+        originals = { proj: buildProjJs(), cfg: buildCfgJs() };
+      }
+
+      async function ghJson(url, options) {
+        const res = await fetch(url, options);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+        return data;
+      }
+
+      async function putSingleFile(owner, repo, branch, token, path, content, knownSha, message) {
         const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
         let sha = knownSha;
         if (!sha) {
           const m = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`, { headers });
           if (m.ok) sha = (await m.json()).sha;
         }
-        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+        const out = await ghJson(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
           method: 'PUT', headers, body: JSON.stringify({ message, branch, content: utf8ToB64(content), ...(sha ? { sha } : {}) })
         });
-        if (!r.ok) throw new Error((await r.json().catch(()=>({}))).message || ('HTTP ' + r.status));
-        return (await r.json()).content.sha;
+        return out.content.sha;
+      }
+
+      // Commit multiple files in ONE atomic GitHub commit (avoids cancelled Pages builds)
+      async function commitAtomic(owner, repo, branch, token, files, message) {
+        const base = `https://api.github.com/repos/${owner}/${repo}`;
+        const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+        const ref = await ghJson(`${base}/git/ref/heads/${encodeURIComponent(branch)}`, { headers });
+        const latestCommitSha = ref.object.sha;
+        const latestCommit = await ghJson(`${base}/git/commits/${latestCommitSha}`, { headers });
+        const treeItems = await Promise.all(files.map(async (f) => {
+          const blob = await ghJson(`${base}/git/blobs`, {
+            method: 'POST', headers, body: JSON.stringify({ content: f.content, encoding: 'utf-8' })
+          });
+          return { path: f.path, mode: '100644', type: 'blob', sha: blob.sha };
+        }));
+        const tree = await ghJson(`${base}/git/trees`, {
+          method: 'POST', headers, body: JSON.stringify({ base_tree: latestCommit.tree.sha, tree: treeItems })
+        });
+        const commit = await ghJson(`${base}/git/commits`, {
+          method: 'POST', headers, body: JSON.stringify({ message, tree: tree.sha, parents: [latestCommitSha] })
+        });
+        await ghJson(`${base}/git/refs/heads/${encodeURIComponent(branch)}`, {
+          method: 'PATCH', headers, body: JSON.stringify({ sha: commit.sha })
+        });
+        return treeItems;
       }
 
       document.getElementById('btn-publish').addEventListener('click', async () => {
@@ -727,16 +768,38 @@
         try { localStorage.setItem(LS_TOKEN, token); } catch (e) {}
         updateConnPill();
         syncSimpleFields();
-        setStatus('Publishing changes to GitHub...');
+
+        const nextProj = buildProjJs();
+        const nextCfg = buildCfgJs();
+        const changed = [];
+        if (nextProj !== originals.proj) changed.push({ key: 'proj', path: PROJ_PATH, content: nextProj });
+        if (nextCfg !== originals.cfg) changed.push({ key: 'cfg', path: CFG_PATH, content: nextCfg });
+
+        if (!changed.length) {
+          setStatus('No changes detected — nothing to publish.', 'ok');
+          return;
+        }
+
+        setStatus('Publishing ' + changed.length + ' updated file(s) in 1 commit...');
         try {
-          shas.proj = await putFile(owner, repo, branch, token, PROJ_PATH, buildProjJs(), shas.proj, msg + ' (projects)');
-          shas.cfg = await putFile(owner, repo, branch, token, CFG_PATH, buildCfgJs(), shas.cfg, msg + ' (site config)');
-          setStatus('Published! Live site will update in ~1 minute.', 'ok');
+          if (changed.length === 1) {
+            const f = changed[0];
+            shas[f.key] = await putSingleFile(owner, repo, branch, token, f.path, f.content, shas[f.key], msg);
+          } else {
+            const items = await commitAtomic(owner, repo, branch, token, changed, msg);
+            items.forEach((it) => {
+              if (it.path === PROJ_PATH) shas.proj = it.sha;
+              if (it.path === CFG_PATH) shas.cfg = it.sha;
+            });
+          }
+          originals = { proj: nextProj, cfg: nextCfg };
+          setStatus('Published in 1 clean commit! Live site will update in ~1 minute.', 'ok');
         } catch (err) { setStatus('Publish failed: ' + err.message, 'err'); }
       });
 
       function renderAll() { renderExperience(); renderProjects(); renderHacks(); renderSkills(); renderCerts(); fillSimpleFields(); }
       renderAll();
+      snapshotOriginals();
     })();
   </script>
 </body>
