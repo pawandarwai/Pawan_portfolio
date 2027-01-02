@@ -3,6 +3,44 @@
  */
 window.PROJECTS_DATA = [
   {
+    "id": "bhoomitech",
+    "title": "BhoomiTech — Crop Disease AI",
+    "categories": [
+      "aiml",
+      "hackathon"
+    ],
+    "featured": false,
+    "status": "Hackathon",
+    "statusType": "hackathon",
+    "date": "Jan – Feb 2026",
+    "role": "ML & Frontend · Technocrats 2K26",
+    "summary": "Smart agriculture prototype that detects crop diseases from leaf images using a CNN model and gives practical crop-management recommendations.",
+    "impact": [
+      "Trained a Convolutional Neural Network (CNN) pipeline for leaf-image classification.",
+      "Paired predictions with a clean, farmer-friendly interface pitched live to judges."
+    ],
+    "tech": [
+      "Python",
+      "CNN",
+      "Scikit-learn",
+      "JavaScript"
+    ],
+    "liveUrl": "https://tic-py-rates-of-the-caribbean.vercel.app",
+    "repoUrl": "https://github.com/pawandarwai/tic-Py-rates-of-the-Caribbean",
+    "image": "",
+    "mockType": "bhoomi",
+    "caseStudy": {
+      "problem": "Farmers often identify crop diseases too late, leading to avoidable yield loss. They need a quick, approachable tool that translates leaf photos into clear next steps.",
+      "solution": "Built BhoomiTech for Technocrats Innovation Challenge 2K26 — combining a CNN image classifier with a simple web interface that surfaces disease labels and actionable care tips.",
+      "highlights": [
+        "Image preprocessing and CNN classification pipeline built in Python.",
+        "Actionable recommendation cards instead of raw probability outputs.",
+        "Delivered and pitched as a live working demo under hackathon deadlines."
+      ],
+      "outcome": "Successfully presented to judges at Technocrats Innovation Challenge 2K26."
+    }
+  },
+  {
     "id": "sistec-event-hub",
     "title": "SISTec Event Hub",
     "categories": [
@@ -119,44 +157,6 @@ window.PROJECTS_DATA = [
         "Structured MongoDB collections designed for quick lookups and future reporting."
       ],
       "outcome": "Delivered a working multi-role ERP prototype in November 2025."
-    }
-  },
-  {
-    "id": "bhoomitech",
-    "title": "BhoomiTech — Crop Disease AI",
-    "categories": [
-      "aiml",
-      "hackathon"
-    ],
-    "featured": false,
-    "status": "Hackathon",
-    "statusType": "hackathon",
-    "date": "Jan – Feb 2026",
-    "role": "ML & Frontend · Technocrats 2K26",
-    "summary": "Smart agriculture prototype that detects crop diseases from leaf images using a CNN model and gives practical crop-management recommendations.",
-    "impact": [
-      "Trained a Convolutional Neural Network (CNN) pipeline for leaf-image classification.",
-      "Paired predictions with a clean, farmer-friendly interface pitched live to judges."
-    ],
-    "tech": [
-      "Python",
-      "CNN",
-      "Scikit-learn",
-      "JavaScript"
-    ],
-    "liveUrl": "",
-    "repoUrl": "",
-    "image": "",
-    "mockType": "bhoomi",
-    "caseStudy": {
-      "problem": "Farmers often identify crop diseases too late, leading to avoidable yield loss. They need a quick, approachable tool that translates leaf photos into clear next steps.",
-      "solution": "Built BhoomiTech for Technocrats Innovation Challenge 2K26 — combining a CNN image classifier with a simple web interface that surfaces disease labels and actionable care tips.",
-      "highlights": [
-        "Image preprocessing and CNN classification pipeline built in Python.",
-        "Actionable recommendation cards instead of raw probability outputs.",
-        "Delivered and pitched as a live working demo under hackathon deadlines."
-      ],
-      "outcome": "Successfully presented to judges at Technocrats Innovation Challenge 2K26."
     }
   },
   {
